@@ -1,0 +1,1323 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>日本行程 9/30–10/6</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700&display=swap');
+:root{--bg:#f7f5f2;--card:#fff;--text:#1a1a1a;--sub:#6b6b6b;--border:#ece8e3;
+  --shrine:#3d6b3d;--shrine-bg:#eef5ee;--warn:#c0392b;--warn-bg:#fdecea;
+  --amber:#8b5e2a;--amber-bg:#fdf4e8;--purple:#4a3a7a;--purple-bg:#f0edf9;--accent:#2a4a7a;}
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+body{font-family:'Noto Sans TC',sans-serif;background:var(--bg);color:var(--text);font-size:15px;max-width:480px;margin:0 auto;padding-bottom:48px}
+.app-header{background:#1a1a2e;color:white;padding:12px 16px;position:sticky;top:0;z-index:100;display:flex;justify-content:space-between;align-items:center;gap:8px}
+.app-header h1{font-size:16px;font-weight:700;white-space:nowrap}
+.app-header p{font-size:11px;color:#aaa;margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.app-header-left{flex:1;min-width:0;overflow:hidden}
+.budget-btn{background:#2a4a7a;border:none;color:white;border-radius:10px;padding:7px 12px;font-size:13px;font-family:'Noto Sans TC',sans-serif;cursor:pointer}
+.day-tabs{display:flex;overflow-x:auto;background:#16213e;padding:8px 12px;gap:6px;scrollbar-width:none;position:sticky;top:61px;z-index:99}
+.day-tabs::-webkit-scrollbar{display:none}
+.day-tab{flex-shrink:0;background:transparent;border:1px solid #444;color:#aaa;border-radius:20px;padding:4px 12px;font-size:12px;cursor:pointer;transition:all .2s;font-family:'Noto Sans TC',sans-serif}
+.day-tab.active{background:white;border-color:white;color:#1a1a2e;font-weight:700}
+.day-section{display:none;padding:0 12px 12px}.day-section.active{display:block}
+.day-hero{margin:12px 0 12px;border-radius:14px;padding:14px 16px;color:white}
+.day-hero .date{font-size:11px;opacity:.8;margin-bottom:2px}
+.day-hero .title{font-size:17px;font-weight:700}
+.day-hero .subtitle{font-size:11px;opacity:.75;margin-top:3px}
+.hero-1{background:linear-gradient(135deg,#2c3e7a,#1a5276)}.hero-2{background:linear-gradient(135deg,#7a5c2c,#5d4037)}
+.hero-3{background:linear-gradient(135deg,#4a2c7a,#6a1b9a)}.hero-4{background:linear-gradient(135deg,#2c6b4a,#1b5e20)}
+.hero-5{background:linear-gradient(135deg,#2c5a7a,#1565c0)}.hero-6{background:linear-gradient(135deg,#7a2c4a,#880e4f)}
+.hero-7{background:linear-gradient(135deg,#4a4a4a,#2c2c2c)}
+.route-strip{background:var(--card);border-radius:10px;padding:9px 12px;margin-bottom:10px;font-size:11px;color:var(--sub);line-height:1.7;box-shadow:0 1px 3px rgba(0,0,0,.06)}
+.route-strip strong{color:var(--text);font-weight:700}
+.warn-banner{background:var(--warn-bg);border-left:3px solid var(--warn);border-radius:10px;padding:9px 12px;margin-bottom:10px;font-size:12px;color:#922b21;line-height:1.6}
+.warn-banner strong{font-weight:700;display:block;margin-bottom:2px;color:var(--warn)}
+.info-toggle{width:100%;background:var(--card);border:none;border-radius:10px;padding:9px 14px;margin-bottom:10px;font-size:12px;color:var(--sub);text-align:left;cursor:pointer;display:flex;justify-content:space-between;align-items:center;box-shadow:0 1px 3px rgba(0,0,0,.06);font-family:'Noto Sans TC',sans-serif}
+.info-toggle .arr{font-size:10px;transition:transform .2s;flex-shrink:0;margin-left:8px}
+.info-panel{display:none;background:var(--card);border-radius:0 0 10px 10px;padding:8px 14px 10px;margin-top:-10px;margin-bottom:10px;font-size:12px;color:var(--sub);line-height:1.7;box-shadow:0 2px 4px rgba(0,0,0,.05)}
+.info-panel.open{display:block}
+.sec-label{font-size:10px;font-weight:700;color:var(--sub);letter-spacing:.08em;margin:14px 0 6px 2px}
+.card{background:var(--card);border-radius:12px;margin-bottom:6px;overflow:hidden;box-shadow:0 1px 4px rgba(0,0,0,.06)}
+.card-head{display:flex;align-items:center;gap:10px;padding:10px 12px;cursor:pointer;user-select:none}
+.card-head.nc{cursor:default}
+.card-icon{width:34px;height:34px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:16px;flex-shrink:0}
+.ci-shrine{background:var(--shrine-bg)}.ci-cafe{background:var(--amber-bg)}.ci-shop{background:var(--purple-bg)}
+.ci-food{background:#e8f5f2}.ci-move{background:#f0f0f0}.ci-hotel{background:#e8f0f8}
+.ci-nature{background:#f0fff4}.ci-art{background:#f0f0ff}.ci-onsen{background:#fff0f5}
+.card-main{flex:1;min-width:0}
+.card-name{font-size:13px;font-weight:700;color:var(--text);line-height:1.3}
+.card-sub{font-size:11px;color:var(--sub);margin-top:2px;line-height:1.4;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.card-right{display:flex;align-items:center;gap:5px;flex-shrink:0}
+.card-arr{font-size:11px;color:#ccc;transition:transform .2s;margin-left:2px}
+.card-body{display:none;padding:0 12px 10px 56px;font-size:12px;color:var(--sub);line-height:1.7;border-top:1px solid var(--border)}
+.card-body.open{display:block}
+.card-body p{margin-top:8px}.card-body a{color:var(--accent);text-decoration:none}
+.tags{display:flex;gap:4px;flex-wrap:wrap;margin-top:6px}
+.tag{font-size:10px;font-weight:700;padding:2px 8px;border-radius:20px}
+.t-shrine{background:var(--shrine-bg);color:var(--shrine)}.t-warn{background:var(--warn-bg);color:var(--warn)}
+.t-amber{background:var(--amber-bg);color:var(--amber)}.t-blue{background:#e8f0f8;color:#2a5a8b}
+.t-purple{background:var(--purple-bg);color:var(--purple)}.t-green{background:#e8f5f2;color:#1a6b5a}
+.must-badge{font-size:10px;font-weight:700;background:#27ae60;color:white;padding:2px 7px;border-radius:20px;flex-shrink:0;white-space:nowrap}
+.warn-badge{font-size:10px;font-weight:700;background:var(--warn);color:white;padding:2px 7px;border-radius:20px;flex-shrink:0;white-space:nowrap}
+.time-badge{font-size:11px;font-weight:700;color:var(--accent);background:#e8f0f8;padding:2px 8px;border-radius:20px;flex-shrink:0;white-space:nowrap}
+.alt-toggle{width:100%;background:none;border:1px dashed #b0c4de;border-radius:10px;padding:7px 12px;font-size:11px;color:var(--accent);cursor:pointer;text-align:left;margin:4px 0 6px;font-family:'Noto Sans TC',sans-serif;display:flex;justify-content:space-between;align-items:center}
+.alt-panel{display:none;border:1px dashed #b0c4de;border-top:none;border-radius:0 0 10px 10px;padding:8px 12px 10px;margin-top:-6px;margin-bottom:6px;font-size:12px;color:var(--sub);line-height:1.7}
+.alt-panel.open{display:block}
+.hl-box{background:#e8f0ff;border-radius:10px;padding:9px 12px;margin-bottom:8px;font-size:12px;color:#1a237e;line-height:1.6}
+.hl-box strong{font-weight:700}
+.summary-toggle{width:100%;background:none;border:none;padding:8px 2px;font-size:11px;color:#aaa;text-align:center;cursor:pointer;font-family:'Noto Sans TC',sans-serif;margin-top:4px}
+.summary-body{display:none;background:var(--card);border-radius:12px;padding:12px 14px;margin-top:4px;font-size:12px;color:var(--sub);line-height:1.8;box-shadow:0 1px 4px rgba(0,0,0,.06)}
+.summary-body.open{display:block}.summary-body strong{color:var(--text);font-weight:700}
+.flight-card{background:var(--card);border-radius:12px;padding:12px 14px;margin-bottom:6px;box-shadow:0 1px 4px rgba(0,0,0,.06)}
+.flight-label{font-size:10px;color:var(--sub);font-weight:700;letter-spacing:.06em;margin-bottom:4px}
+.flight-route{font-size:16px;font-weight:700}.flight-detail{font-size:12px;color:var(--sub);margin-top:3px}
+.flight-note{font-size:11px;color:#27ae60;margin-top:3px;font-weight:700}
+.gs-list{display:flex;flex-direction:column;gap:4px}
+.gs-item{display:flex;align-items:center;gap:8px;background:var(--card);border-radius:8px;padding:8px 12px;font-size:12px;box-shadow:0 1px 3px rgba(0,0,0,.04)}
+.gs-day{color:var(--sub);font-size:11px;min-width:42px;flex-shrink:0}
+.gs-name{font-weight:700;flex:1}.gs-special{font-size:10px;color:var(--warn);font-weight:700;text-align:right;flex-shrink:0}
+.cl-card{background:var(--card);border-radius:12px;overflow:hidden;box-shadow:0 1px 4px rgba(0,0,0,.06)}
+.cl-row{display:flex;align-items:center;gap:10px;padding:9px 12px;border-bottom:1px solid var(--border);font-size:12px}
+.cl-row:last-child{border-bottom:none}.cl-icon{font-size:14px;width:20px;flex-shrink:0}
+.bm{display:none;position:fixed;top:0;left:0;right:0;bottom:0;background:rgba(0,0,0,.6);z-index:1000;overflow-y:auto}
+.bm-inner{background:#f7f5f2;min-height:100vh;max-width:480px;margin:0 auto;padding-bottom:40px}
+.bm-hd{background:#1a1a2e;color:white;padding:16px;display:flex;justify-content:space-between;align-items:center;position:sticky;top:0;z-index:10}
+.bm-close{background:#444;border:none;color:white;border-radius:8px;padding:6px 12px;font-size:13px;cursor:pointer;font-family:'Noto Sans TC',sans-serif}
+/* steps modal */
+.steps-pill{display:inline-flex;align-items:center;gap:5px;margin-top:8px;background:rgba(255,255,255,.18);border-radius:20px;padding:4px 10px;font-size:11px;color:rgba(255,255,255,.95);cursor:pointer;border:none;font-family:'Noto Sans TC',sans-serif;transition:background .2s}
+.steps-pill:hover{background:rgba(255,255,255,.28)}
+.steps-pill span{font-weight:700}
+.sm{display:none;position:fixed;top:0;left:0;right:0;bottom:0;background:rgba(0,0,0,.6);z-index:1000;overflow-y:auto}
+.sm-inner{background:#f7f5f2;min-height:100vh;max-width:480px;margin:0 auto;padding-bottom:40px}
+.sm-hd{background:#1a1a2e;color:white;padding:16px;display:flex;justify-content:space-between;align-items:center;position:sticky;top:0;z-index:10}
+.sm-total{background:linear-gradient(135deg,#1b5e20,#2e7d32);color:white;padding:16px;text-align:center}
+.sm-day-card{background:white;border-radius:14px;margin:0 12px 10px;overflow:hidden;box-shadow:0 1px 4px rgba(0,0,0,.08)}
+.sm-day-head{padding:12px 14px;display:flex;align-items:center;gap:12px;cursor:pointer;user-select:none}
+.sm-day-icon{width:38px;height:38px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:18px;flex-shrink:0}
+.sm-day-main{flex:1}
+.sm-day-name{font-size:13px;font-weight:700;color:#1a1a1a}
+.sm-day-stats{font-size:11px;color:#888;margin-top:2px}
+.sm-day-right{text-align:right;flex-shrink:0}
+.sm-steps-big{font-size:18px;font-weight:700;color:#2e7d32}
+.sm-kcal{font-size:11px;color:#e65100;font-weight:700;margin-top:1px}
+.sm-bar-wrap{height:6px;background:#f0f0f0;border-radius:3px;margin:0 14px 8px}
+.sm-bar{height:6px;border-radius:3px;background:linear-gradient(90deg,#66bb6a,#2e7d32);transition:width .6s ease}
+.sm-detail-body{display:none;border-top:1px solid #f5f5f5;padding:10px 14px 12px}
+.sm-detail-body.open{display:block}
+.sm-detail-row{display:flex;justify-content:space-between;align-items:center;padding:5px 0;border-bottom:1px solid #fafafa;font-size:11px;color:#666}
+.sm-detail-row:last-child{border-bottom:none}
+.sm-detail-label{flex:1}
+.sm-detail-steps{font-weight:700;color:#388e3c;flex-shrink:0}
+/* 時段 header */
+.time-block-header{display:flex;align-items:center;justify-content:space-between;margin:16px 0 6px 2px;gap:8px}
+.time-block-title{font-size:11px;font-weight:700;color:var(--sub);letter-spacing:.06em;text-transform:none}
+.time-block-range{font-size:11px;font-weight:700;color:var(--accent);background:#e8f0f8;padding:2px 9px;border-radius:20px;flex-shrink:0;white-space:nowrap}
+/* 卡片時間改為輕量「約XX分」標籤 */
+.dur-badge{font-size:10px;color:var(--sub);background:#f5f5f5;border-radius:20px;padding:2px 8px;flex-shrink:0;white-space:nowrap}
+</style>
+.bcat{background:white;border-radius:12px;margin-bottom:10px;box-shadow:0 1px 4px rgba(0,0,0,.08)}
+.bcat-hd{padding:12px 14px;display:flex;align-items:center;gap:10px;cursor:pointer;user-select:none;border-radius:12px}
+.bcat-icon{font-size:18px;flex-shrink:0}
+.bcat-info{flex:1;min-width:0}
+.bcat-name{font-size:14px;font-weight:700;color:#1a1a1a}
+.bcat-sub{font-size:11px;color:#888;margin-top:1px}
+.bcat-total{font-size:16px;font-weight:700;flex-shrink:0}
+.barr{font-size:14px;color:#aaa;transition:transform .2s;flex-shrink:0}
+.bcat-body{display:none;border-top:1px solid #f0f0f0;border-radius:0 0 12px 12px;overflow:hidden;box-shadow:0 2px 6px rgba(0,0,0,.06)}
+.bcat-body.bcat-open{display:block}
+.brow{display:flex;align-items:flex-start;gap:8px;padding:9px 12px;border-bottom:1px solid #f5f5f5;transition:opacity .2s}
+.brow:last-child{border-bottom:none}
+.brow-dim{opacity:.4}
+.bchk{width:18px;height:18px;flex-shrink:0;margin-top:2px;accent-color:#27ae60;cursor:pointer}
+.brow-label{flex:1;min-width:0}
+.brow-name{font-size:12px;color:#1a1a1a;line-height:1.4}
+.brow-inputs{display:flex;gap:6px;margin-top:4px;align-items:center}
+.bcur{font-size:10px;color:#888;flex-shrink:0}
+.bcur.dim{color:#aaa}
+.bnum{width:80px;border:1px solid #e0e0e0;border-radius:6px;padding:3px 6px;font-size:12px;text-align:right;font-family:'Noto Sans TC',sans-serif}
+.bnum:focus{outline:none;border-color:#2980b9}
+.bdel{background:none;border:none;color:#ccc;font-size:16px;cursor:pointer;padding:0;flex-shrink:0;margin-top:2px}
+.badd-wrap{padding:8px 12px}
+.badd{background:none;border:1px dashed #ccc;border-radius:8px;padding:6px 12px;font-size:12px;color:#888;cursor:pointer;width:100%;font-family:'Noto Sans TC',sans-serif}
+</style></head>
+<body>
+<div class="app-header">
+  <div class="app-header-left">
+    <h1 id="app-title"></h1>
+    <p id="app-subtitle"></p>
+  </div>
+  <div style="display:flex;gap:6px;flex-shrink:0">
+    <button class="budget-btn" onclick="toggleSteps()" style="background:#1b5e20;white-space:nowrap">👟 步數</button>
+    <button class="budget-btn" onclick="toggleBudget()" style="white-space:nowrap">💰 預算</button>
+  </div>
+</div>
+<div id="budget-modal" class="bm">
+  <div class="bm-inner">
+    <div class="bm-hd">
+      <div><div style="font-size:16px;font-weight:700">💰 預算統計</div><div style="font-size:11px;color:#aaa;margin-top:2px">點分類展開・勾選才列入計算</div></div>
+      <button class="bm-close" onclick="toggleBudget()">✕ 關閉</button>
+    </div>
+    <div style="background:#16213e;padding:10px 16px;display:flex;align-items:center;gap:10px">
+      <span style="font-size:12px;color:#aaa;flex-shrink:0">匯率 ¥1 =</span>
+      <input type="number" id="exchange-rate" value="0.22" step="0.001" style="width:70px;border:1px solid #444;border-radius:6px;padding:4px 8px;font-size:13px;background:#2a2a4a;color:white;text-align:center;font-family:'Noto Sans TC',sans-serif" oninput="recalcAll()">
+      <span style="font-size:12px;color:#aaa">TWD</span>
+    </div>
+    <div style="background:#1a3a5e;color:white;padding:16px;text-align:center">
+      <div style="font-size:12px;color:#aaa;margin-bottom:4px">預計總花費（兩人）</div>
+      <div id="grand-total-jpy" style="font-size:14px;color:#90caf9;margin-bottom:4px">¥ 0</div>
+      <div id="grand-total-twd" style="font-size:32px;font-weight:700;color:#5dade2">NT$ 0</div>
+      <div id="per-person-twd" style="font-size:13px;color:#aaa;margin-top:4px">每人 NT$ 0</div>
+    </div>
+    <div id="budget-body" style="padding:12px"></div>
+  </div>
+</div>
+<!-- STEPS MODAL -->
+<div id="steps-modal" class="sm">
+  <div class="sm-inner">
+    <div class="sm-hd">
+      <div><div style="font-size:16px;font-weight:700">👟 每日步數估算</div><div style="font-size:11px;color:#aaa;margin-top:2px">點擊各天展開詳細分段・估算值供參考</div></div>
+      <button class="bm-close" onclick="toggleSteps()">✕ 關閉</button>
+    </div>
+    <div class="sm-total">
+      <div style="font-size:12px;color:rgba(255,255,255,.7);margin-bottom:4px">7天合計預估</div>
+      <div id="sm-total-steps" style="font-size:32px;font-weight:700;color:#a5d6a7"></div>
+      <div id="sm-total-kcal" style="font-size:14px;color:#ffcc80;margin-top:4px"></div>
+      <div style="font-size:11px;color:rgba(255,255,255,.5);margin-top:6px">以 0.04 kcal/步估算・因體重體型有差異僅供參考 😅</div>
+    </div>
+    <div style="padding:12px 0 0" id="steps-body"></div>
+  </div>
+</div>
+<div class="day-tabs">
+  <button class="day-tab active" onclick="showDay('overview',this)">總覽</button>
+  <button class="day-tab" onclick="showDay('day1',this)">9/30</button>
+  <button class="day-tab" onclick="showDay('day2',this)">10/1</button>
+  <button class="day-tab" onclick="showDay('day3',this)">10/2</button>
+  <button class="day-tab" onclick="showDay('day4',this)">10/3</button>
+  <button class="day-tab" onclick="showDay('day5',this)">10/4</button>
+  <button class="day-tab" onclick="showDay('day6',this)">10/5</button>
+  <button class="day-tab" onclick="showDay('day7',this)">10/6</button>
+</div>
+
+<!-- OVERVIEW -->
+<div id="overview" class="day-section active">
+  <div class="day-hero hero-1">
+    <div class="date">2026年 9/30 — 10/6</div>
+    <div class="title">日本 7天6夜 總覽</div>
+    <div class="subtitle">東京・川越・鎌倉・箱根・橫濱</div>
+  </div>
+  <div class="time-block-header"><span class="time-block-title">✈ 航班</span></div>
+  <div class="flight-card">
+    <div class="flight-label">去程</div>
+    <div class="flight-route">TPE → HND 羽田</div>
+    <div class="flight-detail">虎航 IT・9/30 凌晨 12:10 出發 → 04:25 抵達</div>
+    <div class="flight-note">✅ 太太 20kg 行李已加購・Kai 無托運・兩人 NT$14,000</div>
+  </div>
+  <div class="flight-card">
+    <div class="flight-label">回程</div>
+    <div class="flight-route">NRT 成田 → TPE</div>
+    <div class="flight-detail">捷星日本航空 JQ・10/6 22:40 出發 → 翌日 01:30 抵達</div>
+    <div class="flight-note">✅ 已訂</div>
+  </div>
+  <div class="time-block-header"><span class="time-block-title">🏨 住宿</span></div>
+  <div class="cl-card">
+    <div class="cl-row"><span class="cl-icon">🏨</span><span><strong>東京 池袋</strong>　永生住宿池袋西・9/30–10/1・2泊 <span style="color:#27ae60">✅</span></span></div>
+    <div class="cl-row"><span class="cl-icon">🏯</span><span><strong>鎌倉</strong>　Plat Hostel Keikyu Kamakura Wave・10/2–10/3・2泊 <span style="color:#27ae60">✅</span></span></div>
+    <div class="cl-row"><span class="cl-icon">♨️</span><span><strong>箱根 仙石原</strong>　EN RESORT Re'Cove Hakone・10/4・含早晚餐 <span style="color:#27ae60">✅</span></span></div>
+    <div class="cl-row"><span class="cl-icon">🌊</span><span><strong>橫濱</strong>　相鐵Fresa Inn 横浜桜木町・10/5 <span style="color:#27ae60">✅</span></span></div>
+    <div class="cl-row"><span class="cl-icon">📌</span><span><strong>10/6</strong>　無住宿・22:40 搭機回台</span></div>
+  </div>
+  <div class="time-block-header"><span class="time-block-title">⛩ 御朱印清單（16社）</span></div>
+  <div class="gs-list">
+    <div class="gs-item"><div class="gs-day">9/30</div><div class="gs-name">豪德寺</div><div class="gs-special">⭐ 太太第一印・買御朱印帳</div></div>
+    <div class="gs-item"><div class="gs-day">9/30</div><div class="gs-name">蛇窪神社</div><div class="gs-special">⭐ 9月限定・今日限定！</div></div>
+    <div class="gs-item"><div class="gs-day">10/1</div><div class="gs-name">川越氷川神社</div><div class="gs-special">釣御朱印</div></div>
+    <div class="gs-item"><div class="gs-day">10/1</div><div class="gs-name">喜多院（bonus）</div><div></div></div>
+    <div class="gs-item"><div class="gs-day">10/1</div><div class="gs-name">明治神宮</div><div></div></div>
+    <div class="gs-item"><div class="gs-day">10/2</div><div class="gs-name">鶴岡八幡宮</div><div class="gs-special">鎌倉總鎮守・入場無料</div></div>
+    <div class="gs-item"><div class="gs-day">10/2</div><div class="gs-name">御靈神社</div><div class="gs-special">江之電鳥居・黃金光線</div></div>
+    <div class="gs-item"><div class="gs-day">10/3</div><div class="gs-name">圓覺寺</div><div></div></div>
+    <div class="gs-item"><div class="gs-day">10/3</div><div class="gs-name">建長寺</div><div></div></div>
+    <div class="gs-item"><div class="gs-day">10/3</div><div class="gs-name">錢洗弁財天</div><div></div></div>
+    <div class="gs-item"><div class="gs-day">10/3</div><div class="gs-name">報國寺</div><div class="gs-special">⚠ 15:30前</div></div>
+    <div class="gs-item"><div class="gs-day">10/5</div><div class="gs-name">箱根神社</div><div class="gs-special">湖中鳥居</div></div>
+    <div class="gs-item"><div class="gs-day">10/5</div><div class="gs-name">九頭龍神社新宮</div><div class="gs-special">龍神水</div></div>
+    <div class="gs-item"><div class="gs-day">10/5</div><div class="gs-name">伊勢山皇大神宮</div><div class="gs-special">橫濱總鎮守</div></div>
+    <div class="gs-item"><div class="gs-day">10/6</div><div class="gs-name">湯島天滿宮</div><div></div></div>
+    <div class="gs-item"><div class="gs-day">10/6</div><div class="gs-name">水天宮</div><div class="gs-special">子授け・安産</div></div>
+  </div>
+  <div class="time-block-header"><span class="time-block-title">📋 出發前待辦</span></div>
+  <div class="cl-card">
+    <div class="cl-row"><span class="cl-icon">⏳</span><span><strong>teamLab Planets 指定票</strong>・6〜7月開賣・19:30那格・Klook或官網</span></div>
+    <div class="cl-row"><span class="cl-icon">⏳</span><span><strong>川越著物レンタル 美々庵</strong>・10月旺季需提前預約・090-3524-8979</span></div>
+  </div>
+</div>
+
+<!-- DAY 1: 9/30 -->
+<div id="day1" class="day-section">
+  <div class="day-hero hero-1">
+    <div class="date">9/30（三）⭐ 生日假</div>
+    <div class="title">羽田抵達 → 蛇窪神社 → 豪德寺 → 池袋</div>
+    <div class="subtitle">住宿：東京 池袋 check-in</div>
+    <button class="steps-pill" onclick="toggleSteps('day1')">👟 <span>~8,800</span> 步 &nbsp;🔥 <span>352</span> kcal &nbsp;<span style="opacity:.7">輕鬆</span></button>
+  </div>
+  <div class="route-strip"><strong>動線：</strong>羽田 → 中延（早餐等待）→ 蛇窪神社 09:00 → 豪德寺（買御朱印帳）→ 池袋乙女ロード → check-in</div>
+  <button class="info-toggle" onclick="toggleInfo(this)"><span>🧳 行李・注意事項</span><span class="arr">▼</span></button>
+  <div class="info-panel"><strong>行李：</strong>Kai 無托運、太太 20kg 行李・羽田領完直接帶走搭車<br><strong>注意：</strong>蛇窪神社 9月限定印今日是最後一天，09:00 開始受付，不能晚到</div>
+  <div class="time-block-header"><span class="time-block-title">凌晨</span><span class="time-block-range">04:25〜06:15</span></div>
+  <div class="card">
+    <div class="card-head nc">
+      <div class="card-icon ci-move">✈</div>
+      <div class="card-main">
+        <div class="card-name">04:25 羽田T3 降落</div>
+        <div class="card-sub">入境・領行李・換日幣・搭都營淺草線</div>
+      </div>
+      <div class="card-right"><span class="time-badge">04:25</span></div>
+    </div>
+  </div>
+  <div class="card">
+    <div class="card-head nc">
+      <div class="card-icon ci-move">🚃</div>
+      <div class="card-main">
+        <div class="card-name">都營淺草線 → 中延駅</div>
+        <div class="card-sub">約25分・¥330</div>
+      </div>
+      <div class="card-right"><span class="dur-badge">約2h45分</span></div>
+    </div>
+  </div>
+  <div class="time-block-header"><span class="time-block-title">清早・等開門</span><span class="time-block-range">06:15〜09:00</span></div>
+  <div class="card" onclick="toggleCard(this)">
+    <div class="card-head">
+      <div class="card-icon ci-cafe">☕</div>
+      <div class="card-main">
+        <div class="card-name">Kohaku Coffee（優先）</div>
+        <div class="card-sub">蛇窪神社後方30秒・08:00開</div>
+      </div>
+      <div class="card-right"><span class="must-badge">05:45</span><span class="card-arr">›</span></div>
+    </div>
+    <div class="card-body"><p>蛇窪神社正後方30秒步行距離，行李直接帶進去坐等最自然。約08:00開門。</p><p>備選：<strong>Doutor 中延駅前</strong>（07:00開門，車站出口正對面）</p><div class="tags"><span class="tag t-amber">神社隔壁</span></div>
+    </div>
+  </div>
+  <div class="time-block-header"><span class="time-block-title">上午</span><span class="time-block-range">09:00〜12:30</span></div>
+  <div class="card" onclick="toggleCard(this)">
+    <div class="card-head">
+      <div class="card-icon ci-shrine">⛩</div>
+      <div class="card-main">
+        <div class="card-name">蛇窪神社</div>
+        <div class="card-sub">9月限定水色印・今日限定！</div>
+      </div>
+      <div class="card-right"><span class="must-badge">今日限定</span><span class="dur-badge">約1h</span><span class="card-arr">›</span></div>
+    </div>
+    <div class="card-body"><p>龍神大蛇毛筆＋水色漸層印章。受付 09:00〜17:00。<a href='https://maps.google.com/?q=蛇窪神社+品川' target='_blank'>📍 地圖</a></p><div class="tags"><span class="tag t-shrine">御朱印 ✅</span><span class="tag t-warn">9月最後一天</span></div>
+    </div>
+  </div>
+  <div class="card" onclick="toggleCard(this)">
+    <div class="card-head">
+      <div class="card-icon ci-shrine">⛩</div>
+      <div class="card-main">
+        <div class="card-name">豪德寺</div>
+        <div class="card-sub">太太第一本御朱印帳・招き猫発祥地</div>
+      </div>
+      <div class="card-right"><span class="must-badge">⭐ 御朱印帳</span><span class="dur-badge">約1h50分</span><span class="card-arr">›</span></div>
+    </div>
+    <div class="card-body"><p>中延→渋谷（都営浅草線）→宮の坂（東急大井町線）約40分。境內無數招き猫超好拍。<strong>在這裡幫太太買第一本御朱印帳</strong>（招き猫圖案限定款）。受付 06:00〜17:00。</p><p><a href='https://maps.google.com/?q=豪徳寺+世田谷' target='_blank'>📍 地圖</a></p><div class="tags"><span class="tag t-shrine">御朱印 ✅</span><span class="tag t-amber">御朱印帳購入</span></div>
+    </div>
+  </div>
+  <div class="time-block-header"><span class="time-block-title">下午</span><span class="time-block-range">13:30〜</span></div>
+  <div class="card" onclick="toggleCard(this)">
+    <div class="card-head">
+      <div class="card-icon ci-shop">📚</div>
+      <div class="card-main">
+        <div class="card-name">池袋 乙女ロード</div>
+        <div class="card-sub">K-BOOKS・とらのあな・まんだらけ</div>
+      </div>
+      <div class="card-right"><span class="dur-badge">約2h</span><span class="card-arr">›</span></div>
+    </div>
+    <div class="card-body"><p><strong>K-BOOKS 池袋同人館：</strong>中古同人誌20萬冊・ブルーロック庫存豐富。<a href='https://maps.google.com/?q=K-BOOKS+池袋同人館' target='_blank'>📍</a></p><p><strong>とらのあな 池袋店B：</strong>女性向同人誌専門・新刊為主。<a href='https://maps.google.com/?q=とらのあな+池袋店B' target='_blank'>📍</a></p><p><strong>まんだらけ ラララ池袋：</strong>老舖・絕版本挖寶機率最高。<a href='https://maps.google.com/?q=まんだらけ+池袋+ラララ' target='_blank'>📍</a></p>
+    </div>
+  </div>
+  <button class="alt-toggle" onclick="toggleAlt(this)"><span>＋ 15:30後自由時間可選項目</span><span>›</span></button>
+  <div class="alt-panel">
+  <div class="card" onclick="toggleCard(this)">
+    <div class="card-head">
+      <div class="card-icon ci-shrine">⛩</div>
+      <div class="card-main">
+        <div class="card-name">鬼子母神堂</div>
+        <div class="card-sub">池袋徒步15分・御朱印あり</div>
+      </div>
+      <div class="card-right"><span class="card-arr">›</span></div>
+    </div>
+    <div class="card-body"><p>06:30〜17:00開放，御朱印有。乙女ロード步行15分。</p>
+    </div>
+  </div>
+  <div class="card" onclick="toggleCard(this)">
+    <div class="card-head">
+      <div class="card-icon ci-art">🌊</div>
+      <div class="card-main">
+        <div class="card-name">teamLab Planets 豐洲</div>
+        <div class="card-sub">需事先預約・池袋から30分</div>
+      </div>
+      <div class="card-right"><span class="card-arr">›</span></div>
+    </div>
+    <div class="card-body"><p>2小時體驗。如果累了當天跳過完全 OK。</p><div class="tags"><span class="tag t-warn">需預約</span></div>
+    </div>
+  </div>
+  </div>
+  <div class="card" onclick="toggleCard(this)">
+    <div class="card-head">
+      <div class="card-icon ci-hotel">🏨</div>
+      <div class="card-main">
+        <div class="card-name">永生住宿池袋西 check-in</div>
+        <div class="card-sub">池袋西口・9/30・10/1 連泊 ✅</div>
+      </div>
+      <div class="card-right"><span class="card-arr">›</span></div>
+    </div>
+    <div class="card-body"><p><a href='https://maps.google.com/?q=永生住宿池袋西+池袋' target='_blank'>📍 地圖</a>・已訂 NT$4,258（兩人2泊）</p>
+    </div>
+  </div>
+  <button class="summary-toggle" onclick="toggleSummary(this)">今日まとめ ▾</button>
+  <div class="summary-body"><strong>御朱印：</strong>蛇窪神社（9月限定）＋ 豪德寺（2社）・太太在豪德寺買第一本御朱印帳 🎉<br><strong>平衡元素：</strong>池袋乙女ロード 太太專用時間 📚</div>
+</div>
+
+<!-- DAY 2: 10/1 -->
+<div id="day2" class="day-section">
+  <div class="day-hero hero-2">
+    <div class="date">10/1（四）</div>
+    <div class="title">川越半日 → 原宿・明治神宮 → 渋谷</div>
+    <div class="subtitle">住宿：東京 池袋（連泊）</div>
+    <button class="steps-pill" onclick="toggleSteps('day2')">👟 <span>~15,600</span> 步 &nbsp;🔥 <span>624</span> kcal &nbsp;<span style="opacity:.7">普通</span></button>
+  </div>
+  <div class="route-strip"><strong>動線：</strong>池袋 → 川越駅（東武東上線）→ 氷川神社・蔵の街 → 池袋 → 原宿（明治神宮）→ 竹下通り → 渋谷 Torch Torch → 池袋</div>
+  <button class="info-toggle" onclick="toggleInfo(this)"><span>🧳 行李・注意事項</span><span class="arr">▼</span></button>
+  <div class="info-panel"><strong>行李：</strong>池袋連泊，行李放房間，全天輕裝出發<br><strong>著物：</strong>太太若選著物體驗，建議10:00開始，最晚12:00才能出門逛街</div>
+  <div class="time-block-header"><span class="time-block-title">早上・川越</span><span class="time-block-range">08:00〜13:30</span></div>
+  <div class="card" onclick="toggleCard(this)">
+    <div class="card-head">
+      <div class="card-icon ci-move">🚃</div>
+      <div class="card-main"><div class="card-name">池袋 → 川越駅</div><div class="card-sub">東武東上線急行 約26分・¥481・西武線より24分速い</div></div>
+      <div class="card-right"><span class="time-badge">08:00</span><span class="card-arr">›</span></div>
+    </div>
+    <div class="card-body"><p>東武池袋駅（西武池袋駅の隣・改札出て徒步1分）から東武東上線急行に乗車。乗り換えなし約26分で川越駅着。西武線（川越市駅行）より24分速く、運賃も¥299/人安い。川越駅から氷川神社まで徒步15分。</p><div class="tags"><span class="tag t-green">¥481/人・最安最速</span><span class="tag t-blue">乗換なし 26分</span></div>
+    </div>
+  </div>
+  <div class="card" onclick="toggleCard(this)">
+    <div class="card-head">
+      <div class="card-icon ci-shrine">⛩</div>
+      <div class="card-main"><div class="card-name">川越氷川神社</div><div class="card-sub">縁結び・釣り御朱印（全日本少見）</div></div>
+      <div class="card-right"><span class="must-badge">必訪</span><span class="dur-badge">約45分</span><span class="card-arr">›</span></div>
+    </div>
+    <div class="card-body"><p>釣魚造型籤筒，全日本少見。御朱印受付 16:30截止。<a href='https://maps.google.com/?q=川越氷川神社' target='_blank'>📍 地圖</a></p><div class="tags"><span class="tag t-shrine">御朱印 ✅</span><span class="tag t-amber">受付 16:30截止</span></div>
+    </div>
+  </div>
+  <div class="card" onclick="toggleCard(this)">
+    <div class="card-head">
+      <div class="card-icon ci-shrine">⛩</div>
+      <div class="card-main"><div class="card-name">喜多院（順路）</div><div class="card-sub">江戶城遺構・御朱印 bonus</div></div>
+      <div class="card-right"><span class="card-arr">›</span></div>
+    </div>
+    <div class="card-body"><p>江戶城遺構移築過來的寺廟，歷史感強。<a href='https://maps.google.com/?q=喜多院+川越' target='_blank'>📍 地圖</a></p><div class="tags"><span class="tag t-shrine">御朱印 bonus</span></div>
+    </div>
+  </div>
+  <div class="card" onclick="toggleCard(this)">
+    <div class="card-head">
+      <div class="card-icon ci-food">🍱</div>
+      <div class="card-main"><div class="card-name">川越蔵の街 散步＋午餐</div><div class="card-sub">一番街・菓子屋横丁・鰻魚飯</div></div>
+      <div class="card-right"><span class="dur-badge">約2h</span><span class="card-arr">›</span></div>
+    </div>
+    <div class="card-body"><p><strong>一番街・時の鐘：</strong>黑瓦倉庫建築群，江戶時代保存至今。<a href='https://maps.google.com/?q=川越一番街' target='_blank'>📍</a></p><p><strong>菓子屋横丁：</strong>「いも恋」地瓜饅頭帶走。<a href='https://maps.google.com/?q=菓子屋横丁+川越' target='_blank'>📍</a></p><p><strong>午餐：</strong>小川藤（鰻魚飯・在地老店）or 鰻の成瀬（平日¥1,600起）・10/1週四兩間都有開。</p>
+    </div>
+  </div>
+  <button class="alt-toggle" onclick="toggleAlt(this)"><span>👘 太太選項：著物體驗（需提前預約）</span><span>›</span></button>
+  <div class="alt-panel"><strong>美々庵（びびあん）</strong>　時の鐘徒步1分・¥3,300・著付け＋ヘアセット 20〜30分<br><strong>柚屋（ゆずや）</strong>　大正浪漫特色・¥3,300〜・和洋混搭最有特色<br><span style="color:var(--warn)">⚠ 10月旺季務必提前預約・美々庵：090-3524-8979・建議10:00開始</span></div>
+  <div class="time-block-header"><span class="time-block-title">下午・原宿 → 渋谷</span><span class="time-block-range">15:00〜19:30</span></div>
+  <div class="card" onclick="toggleCard(this)">
+    <div class="card-head">
+      <div class="card-icon ci-shrine">⛩</div>
+      <div class="card-main"><div class="card-name">明治神宮</div><div class="card-sub">原宿駅すぐ・參道森林・御朱印</div></div>
+      <div class="card-right"><span class="must-badge">必訪</span><span class="dur-badge">約1h</span><span class="card-arr">›</span></div>
+    </div>
+    <div class="card-body"><p>川越→池袋（西武線）→原宿（山手線）約70分。參道的森林走起來心曠神怡。御朱印受付日落前（10月約17:30）。<a href='https://maps.google.com/?q=明治神宮' target='_blank'>📍 地圖</a></p><div class="tags"><span class="tag t-shrine">御朱印 ✅</span><span class="tag t-amber">日落前受付</span></div>
+    </div>
+  </div>
+  <div class="card" onclick="toggleCard(this)">
+    <div class="card-head">
+      <div class="card-icon ci-shop">🛍</div>
+      <div class="card-main"><div class="card-name">竹下通り・表参道・Koffee Mameya</div><div class="card-sub">可愛雜貨・精品選物・東京最知名精品咖啡</div></div>
+      <div class="card-right"><span class="dur-badge">約1h30分</span><span class="card-arr">›</span></div>
+    </div>
+    <div class="card-body"><p><strong>竹下通り：</strong>個性小店・可愛雜貨。<a href='https://maps.google.com/?q=竹下通り+原宿' target='_blank'>📍</a></p><p><strong>Koffee Mameya：</strong>東京最知名精品咖啡選品店・25種豆子任選。<a href='https://maps.google.com/?q=Koffee+Mameya+表参道' target='_blank'>📍</a></p>
+    </div>
+  </div>
+  <div class="card" onclick="toggleCard(this)">
+    <div class="card-head">
+      <div class="card-icon ci-shop">🎮</div>
+      <div class="card-main"><div class="card-name">TORCH TORCH 渋谷PARCO 5F</div><div class="card-sub">FS社魂系周邊・Elden Ring・Bloodborne</div></div>
+      <div class="card-right"><span class="must-badge">必去</span><span class="dur-badge">約1h30分</span><span class="card-arr">›</span></div>
+    </div>
+    <div class="card-body"><p>原宿から渋谷は歩いて15分。T-shirt・戒指・胸針全系列。營業到21:00，時間充裕。<a href='https://maps.google.com/?q=TORCH+TORCH+渋谷PARCO+5F' target='_blank'>📍 地圖</a></p><div class="tags"><span class="tag t-purple">🎮 魂系聖地</span><span class="tag t-blue">11:00〜21:00</span></div>
+    </div>
+  </div>
+  <button class="summary-toggle" onclick="toggleSummary(this)">今日まとめ ▾</button>
+  <div class="summary-body"><strong>御朱印：</strong>川越氷川神社 ＋ 喜多院（bonus）＋ 明治神宮（最多3社）</div>
+</div>
+
+<!-- DAY 3: 10/2 -->
+<div id="day3" class="day-section">
+  <div class="day-hero hero-3">
+    <div class="date">10/2（五）</div>
+    <div class="title">移動日：池袋 → 鎌倉 check-in</div>
+    <div class="subtitle">住宿：鎌倉 Plat Hostel Keikyu Kamakura Wave</div>
+    <button class="steps-pill" onclick="toggleSteps('day3')">👟 <span>~14,500</span> 步 &nbsp;🔥 <span>580</span> kcal &nbsp;<span style="opacity:.7">普通</span></button>
+  </div>
+  <div class="route-strip"><strong>動線：</strong>池袋（check-out）→ 品川 → 鎌倉 check-in → 小町通り → 鶴岡八幡宮 → 江之電→長谷 → 御靈神社（黃金光線）→ 由比濱</div>
+  <button class="info-toggle" onclick="toggleInfo(this)"><span>🧳 行李・注意事項</span><span class="arr">▼</span></button>
+  <div class="info-panel"><strong>行李：</strong>早上 check-out，行李帶走搭車去鎌倉，check-in 後輕裝出發<br><strong>注意：</strong>御靈神社傍晚黃金光線最好拍，建議 15:30 以後抵達</div>
+  <div class="time-block-header"><span class="time-block-title">早上・移動</span><span class="time-block-range">08:00〜11:00</span></div>
+  <div class="card">
+    <div class="card-head nc">
+      <div class="card-icon ci-move">🚃</div>
+      <div class="card-main"><div class="card-name">池袋 check-out → 鎌倉</div><div class="card-sub">山手線→品川→JR横須賀線 約90分・¥990</div></div>
+      <div class="card-right"><span class="time-badge">08:00</span></div>
+    </div>
+  </div>
+  <div class="card" onclick="toggleCard(this)">
+    <div class="card-head">
+      <div class="card-icon ci-hotel">🏨</div>
+      <div class="card-main"><div class="card-name">Plat Hostel Keikyu Kamakura Wave</div><div class="card-sub">由比濱・10/2・10/3 連泊 ✅</div></div>
+      <div class="card-right"><span class="time-badge">11:00</span><span class="card-arr">›</span></div>
+    </div>
+    <div class="card-body"><p>由比濱 Yuigahama 2-2-39。<a href='https://maps.google.com/?q=Plat+Hostel+Keikyu+Kamakura+Wave' target='_blank'>📍 地圖</a>・已訂 NT$4,680（兩人2泊）</p>
+    </div>
+  </div>
+  <div class="time-block-header"><span class="time-block-title">下午・鎌倉</span><span class="time-block-range">11:30〜18:30</span></div>
+  <div class="card" onclick="toggleCard(this)">
+    <div class="card-head">
+      <div class="card-icon ci-shop">🛍</div>
+      <div class="card-main"><div class="card-name">小町通り 散步＋午餐</div><div class="card-sub">鶴岡八幡宮まで続く500m商店街</div></div>
+      <div class="card-right"><span class="dur-badge">約1h30分</span><span class="card-arr">›</span></div>
+    </div>
+    <div class="card-body"><p>鎌倉駅東口から鶴岡八幡宮まで続く約500mの商店街。メゾンカカオの生チョコ・豊島屋の鳩サブレーが定番。太太很喜歡這一帶，邊走邊逛，午餐也在這裡解決。<a href='https://maps.google.com/?q=小町通り+鎌倉' target='_blank'>📍 地圖</a></p>
+    </div>
+  </div>
+  <div class="card" onclick="toggleCard(this)">
+    <div class="card-head">
+      <div class="card-icon ci-shrine">⛩</div>
+      <div class="card-main"><div class="card-name">鶴岡八幡宮</div><div class="card-sub">小町通り突き当たり・鎌倉總鎮守・源頼朝ゆかり</div></div>
+      <div class="card-right"><span class="must-badge">順路</span><span class="dur-badge">約1h</span><span class="card-arr">›</span></div>
+    </div>
+    <div class="card-body">
+      <p>小町通りを歩き切ったら正面が鶴岡八幡宮。源頼朝が創建した鎌倉の総鎮守で、入場無料。大石段を登ると鎌倉の街を一望できる。御朱印は本殿前の授与所で受付。</p>
+      <p><a href='https://maps.google.com/?q=鶴岡八幡宮' target='_blank'>📍 地圖</a></p>
+      <div class="tags"><span class="tag t-shrine">御朱印 ✅ ¥500</span><span class="tag t-green">入場無料</span><span class="tag t-blue">受付 08:30〜16:30</span></div>
+    </div>
+  </div>
+  <div class="card" onclick="toggleCard(this)">
+    <div class="card-head">
+      <div class="card-icon ci-move">🚋</div>
+      <div class="card-main"><div class="card-name">江之電初體驗 → 長谷駅</div><div class="card-sub">鎌倉駅→長谷駅 約8分・¥200</div></div>
+      <div class="card-right"><span class="time-badge">14:00</span><span class="card-arr">›</span></div>
+    </div>
+    <div class="card-body"><p>古色古香的小電車穿行街道之間，光是搭車本身就是體驗。</p><div class="tags"><span class="tag t-blue">鎌倉名物交通</span></div>
+    </div>
+  </div>
+  <div class="card" onclick="toggleCard(this)">
+    <div class="card-head">
+      <div class="card-icon ci-shrine">⛩</div>
+      <div class="card-main"><div class="card-name">長谷寺（可選）</div><div class="card-sub">海景露台・俯瞰鎌倉市街</div></div>
+      <div class="card-right"><span class="tag t-green" style="font-size:10px;font-weight:700;padding:2px 8px;border-radius:20px;">選做</span><span class="card-arr">›</span></div>
+    </div>
+    <div class="card-body"><p>海景露台俯瞰鎌倉市街，天氣好可遠眺江之島。入場¥400・08:00〜17:00。<a href='https://maps.google.com/?q=長谷寺+鎌倉' target='_blank'>📍 地圖</a></p>
+    </div>
+  </div>
+  <button class="alt-toggle" onclick="toggleAlt(this)"><span>🌊 或換成：江之島 岩屋洞窟（更刺激版）</span><span>›</span></button>
+  <div class="alt-panel">長谷駅→江ノ島駅（江之電・約15分・¥240）<br><strong>江島神社 岩屋洞窟：</strong>天然海蝕洞穴・燭光探洞・¥500・走到島最深處約40分・跟魂系遊戲很搭<br>江之島名物 章魚仙貝・海鮮食べ歩き も楽しい</div>
+  <div class="card" onclick="toggleCard(this)">
+    <div class="card-head">
+      <div class="card-icon ci-shrine">⛩</div>
+      <div class="card-main"><div class="card-name">御靈神社</div><div class="card-sub">江之電×鳥居・鎌倉最經典攝影畫面</div></div>
+      <div class="card-right"><span class="must-badge">必拍</span><span class="dur-badge">約45分</span><span class="card-arr">›</span></div>
+    </div>
+    <div class="card-body"><p>江之電鐵軌就在鳥居旁邊，等電車通過那一刻按下快門，是鎌倉最經典的攝影畫面。傍晚黃金光線最美。御朱印受付あり。<a href='https://maps.google.com/?q=御霊神社+鎌倉' target='_blank'>📍 地圖</a></p><div class="tags"><span class="tag t-shrine">御朱印 ✅</span><span class="tag t-purple">江之電×鳥居必拍</span></div>
+    </div>
+  </div>
+  <div class="card" onclick="toggleCard(this)">
+    <div class="card-head">
+      <div class="card-icon ci-nature">🏖</div>
+      <div class="card-main"><div class="card-name">由比濱海邊 夕暮れ</div><div class="card-sub">旅館徒步圈・坐著發呆看夕陽</div></div>
+      <div class="card-right"><span class="dur-badge">約1h30分</span><span class="card-arr">›</span></div>
+    </div>
+    <div class="card-body"><p>10月海水浴季剛結束，人很少。旅館就在附近，走回去5分鐘。</p><div class="tags"><span class="tag t-green">旅館徒步圈</span></div>
+    </div>
+  </div>
+  <button class="summary-toggle" onclick="toggleSummary(this)">今日まとめ ▾</button>
+  <div class="summary-body"><strong>御朱印：</strong>鶴岡八幡宮 ＋ 御靈神社（2社）<br><strong>ハイライト：</strong>小町通り・鶴岡八幡宮・江之電初體驗・由比濱夕暮れ</div>
+</div>
+
+<!-- DAY 4: 10/3 -->
+<div id="day4" class="day-section">
+  <div class="day-hero hero-4">
+    <div class="date">10/3（六）</div>
+    <div class="title">鎌倉深度散步</div>
+    <div class="subtitle">住宿：鎌倉（2泊目）</div>
+    <button class="steps-pill" onclick="toggleSteps('day4')">👟 <span>~19,000</span> 步 &nbsp;🔥 <span>760</span> kcal &nbsp;<span style="opacity:.7">🔥 最多</span></button>
+  </div>
+  <div class="route-strip"><strong>動線：</strong>北鎌倉（圓覺寺・建長寺）→ 鎌倉駅（午餐）→ 江之電→長谷（鎌倉大佛）→ 錢洗弁財天 → 報國寺（⚠15:30前）→ 由比濱</div>
+  <button class="info-toggle" onclick="toggleInfo(this)"><span>⚠ 注意事項</span><span class="arr">▼</span></button>
+  <div class="info-panel"><strong>行李：</strong>鎌倉連泊，行李放旅館，全天輕裝<br><strong>重要：</strong>報國寺受付 15:30 截止，下午路線要控制好時間<br><strong>交通：</strong>午餐後搭江之電到長谷，大佛→錢洗弁財天可步行串連（約15分）</div>
+  <div class="time-block-header"><span class="time-block-title">上午・北鎌倉</span><span class="time-block-range">08:30〜12:30</span></div>
+  <div class="card" onclick="toggleCard(this)">
+    <div class="card-head">
+      <div class="card-icon ci-shrine">⛩</div>
+      <div class="card-main"><div class="card-name">圓覺寺</div><div class="card-sub">北鎌倉駅すぐ・青苔石板・晨光攝影</div></div>
+      <div class="card-right"><span class="must-badge">必訪</span><span class="dur-badge">約1h</span><span class="card-arr">›</span></div>
+    </div>
+    <div class="card-body"><p>09:00頃到着。青苔石板路與古老伽藍，早晨光線穿透，安靜如另一個世界。<a href='https://maps.google.com/?q=円覚寺+北鎌倉' target='_blank'>📍 地圖</a></p><div class="tags"><span class="tag t-shrine">御朱印 ✅</span><span class="tag t-purple">攝影勝地</span></div>
+    </div>
+  </div>
+  <div class="card" onclick="toggleCard(this)">
+    <div class="card-head">
+      <div class="card-icon ci-shrine">⛩</div>
+      <div class="card-main"><div class="card-name">建長寺</div><div class="card-sub">鎌倉五山之首・天狗雕像・魂系氛圍</div></div>
+      <div class="card-right"><span class="must-badge">必訪</span><span class="dur-badge">約1h30分</span><span class="card-arr">›</span></div>
+    </div>
+    <div class="card-body"><p>後山的天狗雕像氣氛神秘，非常有魂系遊戲感。爬上去可俯瞰整個鎌倉。<a href='https://maps.google.com/?q=建長寺+鎌倉' target='_blank'>📍 地圖</a></p><div class="tags"><span class="tag t-shrine">御朱印 ✅</span><span class="tag t-purple">魂系遊戲氛圍</span></div>
+    </div>
+  </div>
+  <div class="card" onclick="toggleCard(this)">
+    <div class="card-head">
+      <div class="card-icon ci-cafe">☕</div>
+      <div class="card-main"><div class="card-name">北鎌倉 古民家咖啡館＋午餐</div><div class="card-sub">隱藏版・鎌倉野菜和食</div></div>
+      <div class="card-right"><span class="dur-badge">約1h</span><span class="card-arr">›</span></div>
+    </div>
+    <div class="card-body"><p>車站周邊幾間低調隱藏版咖啡館，保留舊建築原貌。午餐選使用鎌倉野菜的和食料理。</p>
+    </div>
+  </div>
+  <div class="time-block-header"><span class="time-block-title">下午・長谷〜西鎌倉</span><span class="time-block-range">13:00〜15:45</span></div>
+  <div class="hl-box">🗿 <strong>下午路線：</strong>江之電→長谷（鎌倉大佛）→ 步行→錢洗弁財天→ 報國寺竹林。大佛跟錢洗弁財天都在長谷エリア，步行15分で串連，時間剛好。</div>
+  <div class="card" onclick="toggleCard(this)">
+    <div class="card-head">
+      <div class="card-icon ci-art">🗿</div>
+      <div class="card-main"><div class="card-name">鎌倉大佛（高德院）</div><div class="card-sub">日本第二高青銅佛像・露天坐像・長谷駅徒步7分</div></div>
+      <div class="card-right"><span class="must-badge">必訪</span><span class="dur-badge">約1h</span><span class="card-arr">›</span></div>
+    </div>
+    <div class="card-body"><p>高11.3公尺・重121噸，13世紀鑄造，原本在大殿內，後來幾次颱風地震把殿摧毀，從此露天而坐。從身後的窗戶可看出中空結構，¥20就能入內參觀。<strong>御朱印はなし</strong>，但寺務所有販售「参拝記念品」—大佛御守・絵馬・オリジナルグッズ等，值得逛一圈。<br>附近的 <strong>KANNON COFFEE</strong> 有知名「大佛可麗餅」，值得在這裡配點心。<br><a href='https://maps.google.com/?q=高徳院+鎌倉大仏' target='_blank'>📍 地圖</a></p><div class="tags"><span class="tag t-amber">入場¥300/人</span><span class="tag t-blue">08:00〜17:00</span><span class="tag t-green">大佛內部¥20</span><span class="tag t-purple">参拝記念品あり</span></div>
+    </div>
+  </div>
+  <button class="alt-toggle" onclick="toggleAlt(this)"><span>⛩ 有多餘時間：佐助稻荷神社（徒步10分・御朱印あり）</span><span>›</span></button>
+  <div class="alt-panel">大佛から徒步約10分。紅色鳥居連綿＋青苔白狐雕像，印章有兩款：傳統書法版和三隻金狐狸版，非常有特色。但如果時間有限、報國寺截止壓力大，跳過完全 OK——京都已經看過千本鳥居，這裡算 bonus。<br><br><a href='https://maps.google.com/?q=佐助稲荷神社+鎌倉' target='_blank'>📍 地圖</a><div class="tags" style="margin-top:6px"><span class="tag t-shrine">御朱印 ✅</span><span class="tag t-purple">金狐狸印章</span><span class="tag t-green">体力次第でOK</span></div></div>
+  <div class="card" onclick="toggleCard(this)">
+    <div class="card-head">
+      <div class="card-icon ci-shrine">⛩</div>
+      <div class="card-main"><div class="card-name">錢洗弁財天 宇賀福神社</div><div class="card-sub">岩石隧道→洞窟神社・洗錢祈財</div></div>
+      <div class="card-right"><span class="dur-badge">約45分</span><span class="card-arr">›</span></div>
+    </div>
+    <div class="card-body"><p>穿越岩石隧道進入洞窟中的神社。光線射入的畫面非常有電影感。<a href='https://maps.google.com/?q=銭洗弁財天+鎌倉' target='_blank'>📍 地圖</a></p><div class="tags"><span class="tag t-shrine">御朱印 ✅</span><span class="tag t-purple">洞窟攝影勝地</span></div>
+    </div>
+  </div>
+  <div class="card" onclick="toggleCard(this)">
+    <div class="card-head">
+      <div class="card-icon ci-nature">🌿</div>
+      <div class="card-main"><div class="card-name">報國寺（竹之寺）</div><div class="card-sub">孟宗竹林・竹林內喝抹茶</div></div>
+      <div class="card-right"><span class="warn-badge">⚠ 15:30前</span><span class="dur-badge">約1h</span><span class="card-arr">›</span></div>
+    </div>
+    <div class="card-body"><p>孟宗竹筆直延伸到天際的竹林。可以在竹林裡喝抹茶，這個體驗在其他地方找不到。<strong>受付15:30截止，務必準時！</strong><br><a href='https://maps.google.com/?q=報国寺+鎌倉' target='_blank'>📍 地圖</a></p><div class="tags"><span class="tag t-shrine">御朱印 ✅</span><span class="tag t-warn">⚠ 受付15:30截止</span><span class="tag t-blue">竹林內抹茶</span></div>
+    </div>
+  </div>
+  <div class="time-block-header"><span class="time-block-title">傍晚</span><span class="time-block-range">16:30〜</span></div>
+  <div class="card" onclick="toggleCard(this)">
+    <div class="card-head">
+      <div class="card-icon ci-nature">🏖</div>
+      <div class="card-main"><div class="card-name">由比濱海邊 放空</div><div class="card-sub">10月人少・夕陽・海邊啤酒</div></div>
+      <div class="card-right"><span class="dur-badge">日落前</span><span class="card-arr">›</span></div>
+    </div>
+    <div class="card-body"><p>坐在沙灘看夕陽，什麼都不用想。海邊衝浪風格咖啡館傍晚喝一杯啤酒看海，完美。</p><div class="tags"><span class="tag t-green">全程最放鬆時刻</span></div>
+    </div>
+  </div>
+  <button class="summary-toggle" onclick="toggleSummary(this)">今日まとめ ▾</button>
+  <div class="summary-body"><strong>御朱印：</strong>圓覺寺・建長寺・錢洗弁財天・報國寺（4社）＋ 佐助稻荷（bonus・時間次第）<br><strong>景點：</strong>北鎌倉禪寺 ＋ 鎌倉大佛 ＋ 洞窟神社 ＋ 竹林抹茶<br><strong>累計御朱印：</strong>9社（全程最多16社）</div>
+</div>
+
+<!-- DAY 5: 10/4 -->
+<div id="day5" class="day-section">
+  <div class="day-hero hero-5">
+    <div class="date">10/4（日）</div>
+    <div class="title">鎌倉 check-out → 箱根 仙石原</div>
+    <div class="subtitle">住宿：箱根 EN RESORT Re'Cove Hakone ♨️</div>
+    <button class="steps-pill" onclick="toggleSteps('day5')">👟 <span>~12,500</span> 步 &nbsp;🔥 <span>500</span> kcal &nbsp;<span style="opacity:.7">普通</span></button>
+  </div>
+  <div class="route-strip"><strong>動線：</strong>箱根湯本（フリーパス購入）→ 登山電車→強羅（彫刻の森）→ 登山纜車→大涌谷（黒たまご）→ 空中纜車→桃源台 → バス→仙石原（芒草）→ EN RESORT check-in</div>
+  <button class="info-toggle" onclick="toggleInfo(this)"><span>🧳 行李・注意事項</span><span class="arr">▼</span></button>
+  <div class="info-panel"><strong>行李：</strong>鎌倉 check-out 後，行李可寄放箱根湯本（旅館安排送達仙石原），輕裝玩一整天<br><strong>フリーパス：</strong>¥4,000/人・箱根湯本駅購買・含登山電車・纜車・空中纜車・海賊船・巴士全線<br><strong>注意：</strong>空中纜車大風時停駛，建議早出發</div>
+  <div class="time-block-header"><span class="time-block-title">早上・移動</span><span class="time-block-range">08:00〜10:30</span></div>
+  <div class="card" onclick="toggleCard(this)">
+    <div class="card-head">
+      <div class="card-icon ci-move">🚃</div>
+      <div class="card-main"><div class="card-name">鎌倉 → 箱根湯本</div><div class="card-sub">JR→小田原→箱根登山電車 約70分</div></div>
+      <div class="card-right"><span class="time-badge">08:00</span><span class="card-arr">›</span></div>
+    </div>
+    <div class="card-body"><p>鎌倉→小田原（JR約30分）→ 箱根湯本（登山電車15分）。箱根湯本駅で <strong>2日フリーパス購買</strong>（¥4,000/人）</p>
+    </div>
+  </div>
+  <div class="time-block-header"><span class="time-block-title">上午・彫刻の森</span><span class="time-block-range">10:30〜13:30</span></div>
+  <div class="card" onclick="toggleCard(this)">
+    <div class="card-head">
+      <div class="card-icon ci-art">🗿</div>
+      <div class="card-main"><div class="card-name">彫刻の森美術館</div><div class="card-sub">戶外雕塑公園・畢卡索館・館内足湯</div></div>
+      <div class="card-right"><span class="must-badge">必訪</span><span class="dur-badge">約2h</span><span class="card-arr">›</span></div>
+    </div>
+    <div class="card-body"><p>箱根最知名的戶外雕塑公園，大片草坪上的裝置藝術。09:00〜17:00・¥2,000/人。強羅駅 電車1站。<a href='https://maps.google.com/?q=彫刻の森美術館+箱根' target='_blank'>📍 地圖</a></p><div class="tags"><span class="tag t-blue">足湯あり</span><span class="tag t-amber">¥2,000/人</span></div>
+    </div>
+  </div>
+  <div class="card" onclick="toggleCard(this)">
+    <div class="card-head">
+      <div class="card-icon ci-food">🍱</div>
+      <div class="card-main"><div class="card-name">田むら銀かつ亭</div><div class="card-sub">強羅名物・豆腐かつ煮</div></div>
+      <div class="card-right"><span class="dur-badge">約1h</span><span class="card-arr">›</span></div>
+    </div>
+    <div class="card-body"><p>蛋液包裹的豆腐炸豬排，甜辣醬汁超下飯。彫刻の森步行5分・11:00開門・排隊必要。<a href='https://maps.google.com/?q=田むら銀かつ亭+箱根強羅' target='_blank'>📍 地圖</a></p><div class="tags"><span class="tag t-amber">箱根名物</span></div>
+    </div>
+  </div>
+  <div class="time-block-header"><span class="time-block-title">下午・空中纜車 → 仙石原</span><span class="time-block-range">13:30〜17:00</span></div>
+  <div class="card" onclick="toggleCard(this)">
+    <div class="card-head">
+      <div class="card-icon ci-move">🚡</div>
+      <div class="card-main"><div class="card-name">強羅→早雲山→大涌谷（纜車&ロープウェイ）</div><div class="card-sub">箱根外輪山上空・天氣好可遠眺富士山</div></div>
+      <div class="card-right"><span class="dur-badge">約1h30分</span><span class="card-arr">›</span></div>
+    </div>
+    <div class="card-body"><p><strong>強羅→早雲山：</strong>登山纜車約10分。<br><strong>早雲山→大涌谷：</strong>空中纜車約15分。⚠ 大風時停駛，建議早出發。</p><div class="tags"><span class="tag t-blue">絕景</span><span class="tag t-green">フリーパスOK</span></div>
+    </div>
+  </div>
+  <div class="card" onclick="toggleCard(this)">
+    <div class="card-head">
+      <div class="card-icon ci-nature">🌋</div>
+      <div class="card-main"><div class="card-name">大涌谷</div><div class="card-sub">活火山噴氣口・黒たまご ¥600</div></div>
+      <div class="card-right"><span class="dur-badge">約45分</span><span class="card-arr">›</span></div>
+    </div>
+    <div class="card-body"><p>硫磺煙霧壯觀。名物「黒たまご」（¥600/5個）—傳說每顆可延壽7年！免費入場，停留30〜40分。<a href='https://maps.google.com/?q=大涌谷+箱根' target='_blank'>📍 地圖</a></p><div class="tags"><span class="tag t-amber">黒たまご ¥600</span><span class="tag t-green">免費入場</span></div>
+    </div>
+  </div>
+  <div class="time-block-header"><span class="time-block-title">傍晚・仙石原</span></div>
+  <div class="card" onclick="toggleCard(this)">
+    <div class="card-head">
+      <div class="card-icon ci-nature">🌾</div>
+      <div class="card-main"><div class="card-name">仙石原芒草原 散步</div><div class="card-sub">10月初全盛金黃期・大片芒草隨風搖曳</div></div>
+      <div class="card-right"><span class="must-badge">10月限定</span><span class="dur-badge">約1h</span><span class="card-arr">›</span></div>
+    </div>
+    <div class="card-body"><p>大涌谷→桃源台（空中纜車）→仙石高原バス停（巴士約20分）。眺望箱根外輪山，約45分〜1小時悠閒散步。<a href='https://maps.google.com/?q=仙石原すすき草原+箱根' target='_blank'>📍 地圖</a></p><div class="tags"><span class="tag t-blue">10月初全盛期 ⭐</span><span class="tag t-green">免費</span></div>
+    </div>
+  </div>
+  <div class="card" onclick="toggleCard(this)">
+    <div class="card-head">
+      <div class="card-icon ci-hotel">♨️</div>
+      <div class="card-main"><div class="card-name">EN RESORT Re'Cove Hakone check-in</div><div class="card-sub">白濁溫泉・含早晚餐・仙郷楼前徒步3分</div></div>
+      <div class="card-right"><span class="time-badge">17:00</span><span class="card-arr">›</span></div>
+    </div>
+    <div class="card-body"><p>大涌谷から引湯した白濁にごり湯・露天風呂＋大浴場。晚餐自助餐含大蘆筍現炸＋巴西烤肉。<a href="https://maps.google.com/?q=EN+RESORT+Re'Cove+Hakone+仙石原" target='_blank'>📍 地圖</a>・已訂 NT$5,200（兩人含早晚餐）</p><div class="tags"><span class="tag t-amber">♨️ 白濁溫泉</span><span class="tag t-green">✅ 已訂・含早晚餐</span></div>
+    </div>
+  </div>
+  <button class="summary-toggle" onclick="toggleSummary(this)">今日まとめ ▾</button>
+  <div class="summary-body"><strong>景點：</strong>彫刻の森 ＋ 大涌谷 ＋ 仙石原芒草（3景點）<br><strong>交通：</strong>登山電車→登山纜車→空中纜車→巴士・集滿四種！<br><strong>溫泉：</strong>夕方＋夜湯・露天風呂</div>
+</div>
+
+<!-- DAY 6: 10/5 -->
+<div id="day6" class="day-section">
+  <div class="day-hero hero-6">
+    <div class="date">10/5（一）</div>
+    <div class="title">海賊船 → 箱根神社 → 橫濱</div>
+    <div class="subtitle">住宿：橫濱 相鐵Fresa Inn 横浜桜木町 ✅</div>
+    <button class="steps-pill" onclick="toggleSteps('day6')">👟 <span>~12,800</span> 步 &nbsp;🔥 <span>512</span> kcal &nbsp;<span style="opacity:.7">普通</span></button>
+  </div>
+  <div class="route-strip"><strong>動線：</strong>仙石原（退房）→ 桃源台（バス）→ 海賊船→元箱根 → 箱根神社・九頭龍神社 → バス→小田原 → JR→橫濱 → 伊勢山皇大神宮 → 大棧橋・赤レンガ・中華街 → check-in</div>
+  <button class="info-toggle" onclick="toggleInfo(this)"><span>🧳 行李・注意事項</span><span class="arr">▼</span></button>
+  <div class="info-panel"><strong>行李：</strong>退房後行李帶著・元箱根→小田原バスはフリーパス利用OK（追加費用なし）・橫濱抵達後 Locker 寄放再出門<br><strong>注意：</strong>伊勢山皇大神宮御朱印 17:00截止・14:30橫濱抵達で完全沒問題</div>
+  <div class="time-block-header"><span class="time-block-title">早上・晨湯 → 退房</span><span class="time-block-range">07:00〜09:00</span></div>
+  <div class="card" onclick="toggleCard(this)">
+    <div class="card-head">
+      <div class="card-icon ci-onsen">♨️</div>
+      <div class="card-main"><div class="card-name">朝風呂＋旅館朝食</div><div class="card-sub">清晨露天風呂幾乎無人・最舒服</div></div>
+      <div class="card-right"><span class="dur-badge">約2h</span><span class="card-arr">›</span></div>
+    </div>
+    <div class="card-body"><p>早起泡一次晨湯，清晨的露天風呂幾乎沒有人。之後慢慢享用旅館和洋ビュッフェ朝食。</p>
+    </div>
+  </div>
+  <div class="time-block-header"><span class="time-block-title">上午・海賊船 → 箱根神社</span><span class="time-block-range">09:30〜12:30</span></div>
+  <div class="card" onclick="toggleCard(this)">
+    <div class="card-head">
+      <div class="card-icon ci-move">⛴</div>
+      <div class="card-main"><div class="card-name">海賊船（桃源台→元箱根港）</div><div class="card-sub">芦ノ湖・湖中鳥居を遠望・約25分</div></div>
+      <div class="card-right"><span class="must-badge">必體驗</span><span class="dur-badge">約1h30分</span><span class="card-arr">›</span></div>
+    </div>
+    <div class="card-body"><p>仙石高原→桃源台バス（約20分）→ 海賊船乗船。湖面から富士山と箱根神社湖中鳥居を遠望。フリーパス利用OK。<a href='https://maps.google.com/?q=箱根海賊船+桃源台' target='_blank'>📍 地圖</a></p><div class="tags"><span class="tag t-blue">絕景體驗</span><span class="tag t-green">フリーパスOK</span></div>
+    </div>
+  </div>
+  <div class="card" onclick="toggleCard(this)">
+    <div class="card-head">
+      <div class="card-icon ci-shrine">⛩</div>
+      <div class="card-main"><div class="card-name">箱根神社＋九頭龍神社新宮</div><div class="card-sub">湖中鳥居・2社まとめて拿印</div></div>
+      <div class="card-right"><span class="must-badge">2社</span><span class="dur-badge">約1h</span><span class="card-arr">›</span></div>
+    </div>
+    <div class="card-body"><p><strong>箱根神社：</strong>元箱根港徒步2分。湖中鳥居（平和の鳥居）是箱根最知名畫面。御朱印 08:30〜17:00。<a href='https://maps.google.com/?q=箱根神社' target='_blank'>📍</a></p><p><strong>九頭龍神社新宮：</strong>箱根神社本殿右隣・同一御札所拿印・¥500。龍神水可免費取水。</p><div class="tags"><span class="tag t-shrine">御朱印 2社 ✅</span><span class="tag t-blue">湖中鳥居攝影</span></div>
+    </div>
+  </div>
+  <div class="time-block-header"><span class="time-block-title">下午・橫濱</span><span class="time-block-range">12:30〜21:00</span></div>
+  <div class="card" onclick="toggleCard(this)">
+    <div class="card-head">
+      <div class="card-icon ci-move">🚌</div>
+      <div class="card-main"><div class="card-name">元箱根 → 小田原 → 橫濱</div><div class="card-sub">バス¥1,510 → JR¥740・約100分</div></div>
+      <div class="card-right"><span class="time-badge">12:30</span><span class="card-arr">›</span></div>
+    </div>
+    <div class="card-body"><p>元箱根港→小田原駅バス（約70分・¥1,510）→ 小田原→橫濱 JR東海道線（約30分・¥740）。橫濱駅で Locker 寄放行李。</p>
+    </div>
+  </div>
+  <div class="card" onclick="toggleCard(this)">
+    <div class="card-head">
+      <div class="card-icon ci-shrine">⛩</div>
+      <div class="card-main"><div class="card-name">伊勢山皇大神宮</div><div class="card-sub">橫濱總鎮守・桜木町徒步10分</div></div>
+      <div class="card-right"><span class="warn-badge">⚠17:00前</span><span class="dur-badge">約30分</span><span class="card-arr">›</span></div>
+    </div>
+    <div class="card-body"><p>「關東のお伊勢さま」橫濱總鎮守。御朱印 09:00〜17:00，14:30抵達完全沒問題。<a href='https://maps.google.com/?q=伊勢山皇大神宮+横浜' target='_blank'>📍 地圖</a></p><div class="tags"><span class="tag t-shrine">御朱印 ✅</span></div>
+    </div>
+  </div>
+  <div class="time-block-header"><span class="time-block-title">傍晚〜夜・橫濱港灣</span></div>
+  <div class="card" onclick="toggleCard(this)">
+    <div class="card-head">
+      <div class="card-icon ci-nature">🌊</div>
+      <div class="card-main"><div class="card-name">大棧橋・赤レンガ倉庫</div><div class="card-sub">橫濱港全景・夕陽・文創選物</div></div>
+      <div class="card-right"><span class="dur-badge">約1h30分</span><span class="card-arr">›</span></div>
+    </div>
+    <div class="card-body"><p><strong>大棧橋：</strong>屋頂木板甲板，橫濱港全景一覽無遺，免費入場。<a href='https://maps.google.com/?q=大さん橋+横浜' target='_blank'>📍</a><br><strong>赤レンガ倉庫：</strong>文創選物・伴手禮・咖啡，夜間照明也很有氣氛。<a href='https://maps.google.com/?q=赤レンガ倉庫+横浜' target='_blank'>📍</a></p>
+    </div>
+  </div>
+  <div class="card" onclick="toggleCard(this)">
+    <div class="card-head">
+      <div class="card-icon ci-food">🍜</div>
+      <div class="card-main"><div class="card-name">橫濱中華街 晚餐</div><div class="card-sub">全日本最大中華街・約200間餐廳</div></div>
+      <div class="card-right"><span class="dur-badge">約1h30分</span><span class="card-arr">›</span></div>
+    </div>
+    <div class="card-body"><p>傍晚人潮最剛好，氣氛勝過食物本身。食べ歩きも楽しい。<a href='https://maps.google.com/?q=横浜中華街' target='_blank'>📍 地圖</a></p>
+    </div>
+  </div>
+  <div class="card" onclick="toggleCard(this)">
+    <div class="card-head">
+      <div class="card-icon ci-nature">🌃</div>
+      <div class="card-main"><div class="card-name">港未來 夜景</div><div class="card-sub">日本三大夜景・港灣燈光倒影</div></div>
+      <div class="card-right"><span class="dur-badge">約1h</span><span class="card-arr">›</span></div>
+    </div>
+    <div class="card-body"><p>橫濱夜景是日本三大夜景之一。<a href='https://maps.google.com/?q=みなとみらい+夜景' target='_blank'>📍 地圖</a></p><div class="tags"><span class="tag t-blue">日本三大夜景</span></div>
+    </div>
+  </div>
+  <div class="card" onclick="toggleCard(this)">
+    <div class="card-head">
+      <div class="card-icon ci-hotel">🏨</div>
+      <div class="card-main"><div class="card-name">相鐵Fresa Inn 横浜桜木町 check-in</div><div class="card-sub">桜木町駅すぐ・港未來步行圈 ✅</div></div>
+      <div class="card-right"><span class="card-arr">›</span></div>
+    </div>
+    <div class="card-body"><p><a href='https://maps.google.com/?q=相鉄フレッサイン横浜桜木町' target='_blank'>📍 地圖</a>・已訂 NT$1,400（兩人）</p>
+    </div>
+  </div>
+  <button class="summary-toggle" onclick="toggleSummary(this)">今日まとめ ▾</button>
+  <div class="summary-body"><strong>御朱印：</strong>箱根神社 ＋ 九頭龍神社新宮 ＋ 伊勢山皇大神宮（3社）<br><strong>ハイライト：</strong>海賊船・芦ノ湖・橫濱港灣夜景</div>
+</div>
+
+<!-- DAY 7: 10/6 -->
+<div id="day7" class="day-section">
+  <div class="day-hero hero-7">
+    <div class="date">10/6（二）</div>
+    <div class="title">東京最終日 → 人形町 → 成田出發</div>
+    <div class="subtitle">22:40 捷星日本航空 NRT→TPE</div>
+    <button class="steps-pill" onclick="toggleSteps('day7')">👟 <span>~14,900</span> 步 &nbsp;🔥 <span>596</span> kcal &nbsp;<span style="opacity:.7">普通</span></button>
+  </div>
+  <div class="route-strip"><strong>動線：</strong>橫濱（check-out）→ 上野（Locker寄行李）→ 湯島天滿宮 → 水天宮（人形町）→ 人形町午餐 → 上野アメ横（採買）→ 上野公園（放空）→ 居酒屋（最後晚餐）→ Locker取行李 → 京成Skyliner→成田（19:30前）</div>
+  <div class="warn-banner"><strong>⏰ 今天的死線</strong>19:30前搭京成Skyliner從上野出發（41分到成田）・約20:10抵達成田T3・距起飛2.5小時剛好<br><strong>⚠ 出門前量行李重量！</strong>超重的話找宅急便寄到機場</div>
+  <div class="time-block-header"><span class="time-block-title">早上・移動</span><span class="time-block-range">08:30〜09:30</span></div>
+  <div class="card">
+    <div class="card-head nc">
+      <div class="card-icon ci-move">🚃</div>
+      <div class="card-main"><div class="card-name">橫濱 check-out → 上野 Locker</div><div class="card-sub">JR京浜東北線 約30分・¥600</div></div>
+      <div class="card-right"><span class="time-badge">08:30</span></div>
+    </div>
+  </div>
+  <div class="time-block-header"><span class="time-block-title">上午・御朱印最終回</span><span class="time-block-range">09:30〜11:00</span></div>
+  <div class="card" onclick="toggleCard(this)">
+    <div class="card-head">
+      <div class="card-icon ci-shrine">⛩</div>
+      <div class="card-main"><div class="card-name">湯島天滿宮</div><div class="card-sub">上野から徒步15分・學問之神</div></div>
+      <div class="card-right"><span class="dur-badge">約30分</span><span class="card-arr">›</span></div>
+    </div>
+    <div class="card-body"><p>06:00〜20:00開放。菅原道真を祀る學問の神様。<a href='https://maps.google.com/?q=湯島天満宮' target='_blank'>📍 地圖</a></p><div class="tags"><span class="tag t-shrine">御朱印 ✅</span></div>
+    </div>
+  </div>
+  <div class="card" onclick="toggleCard(this)">
+    <div class="card-head">
+      <div class="card-icon ci-shrine">⛩</div>
+      <div class="card-main"><div class="card-name">水天宮（人形町）</div><div class="card-sub">子授け・安産の神様・07:00〜18:00</div></div>
+      <div class="card-right"><span class="must-badge">⭐ 安産祈願</span><span class="dur-badge">約30分</span><span class="card-arr">›</span></div>
+    </div>
+    <div class="card-body"><p>認真參拜祈願。07:00〜18:00。<a href='https://maps.google.com/?q=水天宮+東京' target='_blank'>📍 地圖</a></p><div class="tags"><span class="tag t-shrine">御朱印 ✅</span><span class="tag t-purple">子授け・安産祈願</span></div>
+    </div>
+  </div>
+  <div class="card" onclick="toggleCard(this)">
+    <div class="card-head">
+      <div class="card-icon ci-shop">🏘</div>
+      <div class="card-main"><div class="card-name">人形町商店街 散步＋最後和食</div><div class="card-sub">下町風情・甘酒橫丁・和菓子老舖</div></div>
+      <div class="card-right"><span class="dur-badge">約2h</span><span class="card-arr">›</span></div>
+    </div>
+    <div class="card-body"><p>老東京下町風情，和菓子老舖・甘酒橫丁。在日本最後一頓午餐，好好享受。<a href='https://maps.google.com/?q=人形町商店街' target='_blank'>📍 地圖</a></p>
+    </div>
+  </div>
+  <div class="time-block-header"><span class="time-block-title">下午・アメ横 → 上野公園</span><span class="time-block-range">11:30〜18:30</span></div>
+  <div class="card" onclick="toggleCard(this)">
+    <div class="card-head">
+      <div class="card-icon ci-shop">🏬</div>
+      <div class="card-main"><div class="card-name">アメ横商店街 採買＋食べ歩き</div><div class="card-sub">上野駅〜御徒町 500m・400店・伴手禮補完</div></div>
+      <div class="card-right"><span class="must-badge">最後採買</span><span class="dur-badge">約1h30分</span><span class="card-arr">›</span></div>
+    </div>
+    <div class="card-body">
+      <p>上野駅「不忍口」出來就到。戰後闇市發祥的商店街，約500m集結400間店，藥妝、菓子、雜貨、服飾什麼都有。</p>
+      <p><strong>二木の菓子：</strong>駄菓子・地方菓子・業務用尺寸，1個就能以批發價買，伴手禮一次補齊的最佳地點。<br>
+      <strong>藥妝：</strong>競爭激烈所以價格比其他地方便宜，最後一輪藥妝掃貨就在這裡。<br>
+      <strong>食べ歩き：</strong>切片水果、可麗餅、海鮮燒烤，旅程最後一口日本街頭小吃。</p>
+      <p><a href='https://maps.google.com/?q=アメ横商店街+上野' target='_blank'>📍 地圖</a></p>
+      <div class="tags"><span class="tag t-amber">伴手禮補完</span><span class="tag t-green">藥妝競爭激烈・お得</span><span class="tag t-blue">食べ歩き天国</span></div>
+    </div>
+  </div>
+  <div class="card" onclick="toggleCard(this)">
+    <div class="card-head">
+      <div class="card-icon ci-nature">🌿</div>
+      <div class="card-main"><div class="card-name">上野公園 散步＋咖啡</div><div class="card-sub">不忍池畔・10月の空気・旅程最後の放空</div></div>
+      <div class="card-right"><span class="dur-badge">約1h30分</span><span class="card-arr">›</span></div>
+    </div>
+    <div class="card-body">
+      <p>逛完アメ横往不忍池方向走。10月初楓葉還沒紅，但氣溫舒適，在池畔的咖啡館找個位子坐下來，什麼都不用想。旅程的最後一個「空白」，反而很珍貴。</p>
+      <div class="tags"><span class="tag t-green">免費</span><span class="tag t-blue">不忍池畔・放空</span></div>
+    </div>
+  </div>
+  <div class="card" onclick="toggleCard(this)">
+    <div class="card-head">
+      <div class="card-icon ci-food">🍺</div>
+      <div class="card-main"><div class="card-name">上野 最後晚餐</div><div class="card-sub">アメ横ガード下の昭和居酒屋・最後の一杯</div></div>
+      <div class="card-right"><span class="dur-badge">約1h30分</span><span class="card-arr">›</span></div>
+    </div>
+    <div class="card-body">
+      <p>アメ横高架橋下有幾間從戰後延續至今的昭和風老居酒屋。平日傍晚位子很好找，旅程最後在這裡舉杯，氣氛剛剛好。機場的東西就不用期待了，在這裡好好吃最後一頓。<br>
+      <strong>⚠ 18:30就要結束</strong>，取行李→京成上野駅要預留20分鐘。</p>
+      <div class="tags"><span class="tag t-amber">昭和レトロ</span><span class="tag t-purple">旅程最後の乾杯 🍻</span></div>
+    </div>
+  </div>
+  <div class="card" onclick="toggleCard(this)">
+    <div class="card-head">
+      <div class="card-icon ci-move">🧳</div>
+      <div class="card-main"><div class="card-name">上野駅 Locker 取行李</div><div class="card-sub">京成上野駅まで徒步3分</div></div>
+      <div class="card-right"><span class="time-badge">18:45</span><span class="card-arr">›</span></div>
+    </div>
+    <div class="card-body"><p>上野駅構内のLockerで預けた荷物を取り出し、そのまま京成上野駅へ。改札まで徒步3分。</p></div>
+  </div>
+  <div class="card" onclick="toggleCard(this)">
+    <div class="card-head">
+      <div class="card-icon ci-move">🚆</div>
+      <div class="card-main"><div class="card-name">京成Skyliner → 成田空港</div><div class="card-sub">上野→成田 41分・¥2,570/人・直達</div></div>
+      <div class="card-right"><span class="warn-badge">⚠ 19:30前</span><span class="time-badge">19:30</span><span class="card-arr">›</span></div>
+    </div>
+    <div class="card-body"><p>京成上野駅→成田空港。41分・¥2,570/人，直達不換車。建議 19:30前出發 → 約20:10抵達成田T3，距起飛還有2.5小時，捷星 check-in 截止時間（起飛前60分）有充裕緩衝。<a href='https://maps.google.com/?q=京成上野駅' target='_blank'>📍 地圖</a></p><div class="tags"><span class="tag t-blue">Skyliner 直達</span></div>
+    </div>
+  </div>
+  <div class="card">
+    <div class="card-head nc">
+      <div class="card-icon ci-move">✈</div>
+      <div class="card-main"><div class="card-name">22:40 捷星 NRT→TPE 出發</div><div class="card-sub">翌日 01:30 台北桃園降落・平安回家！</div></div>
+      <div class="card-right"><span class="time-badge">22:40</span></div>
+    </div>
+  </div>
+  <button class="summary-toggle" onclick="toggleSummary(this)">今日まとめ ▾</button>
+  <div class="summary-body"><strong>御朱印：</strong>湯島天滿宮 ＋ 水天宮（2社）・旅程最終回<br><strong>下午：</strong>アメ横採買 ＋ 上野公園放空 ＋ 昭和居酒屋最後の乾杯<br><strong>全程累計：</strong>最多 15 社 🎉</div>
+</div>
+
+<script>
+/* ╔══════════════════════════════════════════════════════════╗
+   ║  TRIP DATA  —  客製行程只需修改這個區塊                    ║
+   ║  要重用模板時，從這裡開始替換成新行程的資料                  ║
+   ╚══════════════════════════════════════════════════════════╝ */
+
+const TRIP_META = {
+  title:    '✈ 日本旅遊行程',
+  dates:    '2026年 9/30（三）— 10/6（二）',
+  subtitle: '7天6夜・東京・川越・鎌倉・箱根・橫濱',
+  // steps modal 總計文字（手動維護，或之後改為自動加總）
+  totalSteps: '98,300',
+  totalKcal:  '3,932',
+  avgSteps:   '14,043',
+};
+
+/* ── 每日步數資料
+   欄位說明：
+   - id:      對應 day section 的 id（day1〜day7）
+   - date:    顯示用日期字串
+   - label:   當天行程一行摘要
+   - icon:    emoji
+   - color:   進度條顏色（hex）
+   - steps:   預估總步數
+   - details: 各段步行拆解 [{label, steps}]
+   ─────────────────────────────────────────────── */
+const stepsData = [
+  { id:'day1', date:'9/30（三）', label:'羽田・蛇窪・豪德寺・池袋', icon:'✈', color:'#2c3e7a', steps:8800,
+    details:[
+      {label:'羽田T3 入境・站內移動', steps:1000},
+      {label:'中延→蛇窪神社（徒步）', steps:500},
+      {label:'蛇窪神社 境內参拜', steps:800},
+      {label:'蛇窪→豪德寺（乗降＋宮の坂から徒步）', steps:1500},
+      {label:'豪德寺 境內（招き猫エリア含む）', steps:1500},
+      {label:'豪德寺→池袋 乗降移動', steps:1000},
+      {label:'乙女ロード 3店巡回', steps:2000},
+      {label:'飯店周辺・夕食', steps:500},
+    ]
+  },
+  { id:'day2', date:'10/1（四）', label:'川越・明治神宮・渋谷', icon:'⛩', color:'#7a5c2c', steps:15600,
+    details:[
+      {label:'池袋→東武池袋駅 徒步', steps:300},
+      {label:'川越駅→氷川神社（徒步15分）', steps:2000},
+      {label:'氷川神社→喜多院（徒步8分）', steps:1000},
+      {label:'一番街・菓子屋横丁 散步', steps:3000},
+      {label:'川越→池袋→原宿 乗降移動', steps:1500},
+      {label:'明治神宮 参道往復（片道約1km）', steps:3000},
+      {label:'竹下通り・表参道 ショッピング', steps:2500},
+      {label:'表参道→渋谷PARCO 徒步', steps:1500},
+      {label:'渋谷→池袋 乗降', steps:800},
+    ]
+  },
+  { id:'day3', date:'10/2（五）', label:'移動日・鎌倉チェックイン', icon:'🌊', color:'#4a2c7a', steps:14500,
+    details:[
+      {label:'池袋→品川→鎌倉 乗降移動', steps:1500},
+      {label:'チェックイン→小町通り', steps:1000},
+      {label:'小町通り 往復（約500m）', steps:3500},
+      {label:'鶴岡八幡宮 境内（大石段含む）', steps:2500},
+      {label:'江之電 乗降', steps:500},
+      {label:'長谷エリア（大仏or長谷寺）', steps:1500},
+      {label:'御靈神社→由比濱 徒步', steps:2000},
+      {label:'由比濱 夕暮れ散歩', steps:2000},
+    ]
+  },
+  { id:'day4', date:'10/3（六）', label:'鎌倉深度散步（最多步！）', icon:'🏯', color:'#2c6b4a', steps:19000,
+    details:[
+      {label:'北鎌倉駅→円覚寺→建長寺 徒步連絡', steps:3500},
+      {label:'円覚寺・建長寺 各境内（後山含む）', steps:3000},
+      {label:'北鎌倉→鎌倉→長谷 移動', steps:2000},
+      {label:'長谷駅→鎌倉大仏（徒步7分）', steps:1000},
+      {label:'高德院 境内', steps:1000},
+      {label:'大仏→銭洗弁財天（徒步約20分）', steps:2500},
+      {label:'銭洗弁財天→報国寺', steps:1000},
+      {label:'報国寺 竹林散策', steps:1500},
+      {label:'報国寺→由比濱 移動', steps:1500},
+      {label:'由比濱 夕陽海辺散歩', steps:2000},
+    ]
+  },
+  { id:'day5', date:'10/4（日）', label:'箱根 乗り物day・溫泉', icon:'♨️', color:'#2c5a7a', steps:12500,
+    details:[
+      {label:'鎌倉→箱根湯本 乗降移動', steps:1000},
+      {label:'彫刻の森美術館 広大な野外散步', steps:4000},
+      {label:'強羅→早雲山→大涌谷 乗降', steps:1500},
+      {label:'大涌谷 噴火口エリア散策', steps:2000},
+      {label:'桃源台→仙石高原 バス乗降', steps:500},
+      {label:'仙石原芒草原 散策', steps:2500},
+      {label:'旅館内・大浴場往復', steps:1000},
+    ]
+  },
+  { id:'day6', date:'10/5（一）', label:'海賊船・箱根神社・橫濱', icon:'🌃', color:'#7a2c4a', steps:12800,
+    details:[
+      {label:'旅館→桃源台 バス乗降', steps:800},
+      {label:'海賊船 乗降', steps:500},
+      {label:'元箱根港→箱根神社→九頭龍神社', steps:700},
+      {label:'元箱根→小田原→橫濱 乗降移動', steps:1000},
+      {label:'橫濱駅Locker→伊勢山皇大神宮（徒步10分）', steps:1500},
+      {label:'大棧橋・赤レンガ倉庫 港散步', steps:3500},
+      {label:'中華街 食べ歩き', steps:2000},
+      {label:'港未來 夜景散步', steps:1500},
+      {label:'ホテルまで', steps:800},
+    ]
+  },
+  { id:'day7', date:'10/6（二）', label:'最終日・アメ横・成田へ', icon:'✈', color:'#4a4a4a', steps:14900,
+    details:[
+      {label:'橫濱→上野 乗降移動', steps:1000},
+      {label:'上野→湯島天満宮（徒步15分）', steps:2000},
+      {label:'湯島天満宮→水天宮 移動', steps:1500},
+      {label:'水天宮→人形町商店街 散步', steps:2500},
+      {label:'人形町→上野 移動', steps:1500},
+      {label:'アメ横商店街（500m×往復）', steps:3500},
+      {label:'上野公園・不忍池 散步', steps:2500},
+      {label:'上野駅Locker→京成上野駅', steps:400},
+    ]
+  },
+];
+
+const maxSteps = Math.max(...stepsData.map(d=>d.steps));
+
+// 初始化：從 TRIP_META 填入 header 和 steps modal 總計
+document.addEventListener('DOMContentLoaded', () => {
+  document.getElementById('app-title').textContent    = TRIP_META.title;
+  document.getElementById('app-subtitle').textContent = TRIP_META.dates + '・' + TRIP_META.subtitle.split('・')[0];
+  document.getElementById('sm-total-steps').textContent = TRIP_META.totalSteps + ' 步';
+  document.getElementById('sm-total-kcal').textContent  = '≈ ' + TRIP_META.totalKcal + ' kcal ・ 平均每天 ' + TRIP_META.avgSteps + ' 步';
+});
+
+function renderSteps(focusId){
+  const body = document.getElementById('steps-body');
+  body.innerHTML = '';
+  stepsData.forEach(day => {
+    const kcal = Math.round(day.steps * 0.04);
+    const pct = Math.round(day.steps / maxSteps * 100);
+    const card = document.createElement('div');
+    card.className = 'sm-day-card';
+    card.innerHTML = `
+      <div class="sm-day-head" onclick="toggleSmDetail(this)">
+        <div class="sm-day-icon" style="background:${day.color}22">${day.icon}</div>
+        <div class="sm-day-main">
+          <div class="sm-day-name">${day.date}</div>
+          <div class="sm-day-stats">${day.label}</div>
+        </div>
+        <div class="sm-day-right">
+          <div class="sm-steps-big">${day.steps.toLocaleString()}</div>
+          <div class="sm-kcal">🔥 ${kcal} kcal</div>
+        </div>
+        <div style="font-size:11px;color:#ccc;margin-left:6px;transition:transform .2s" class="sm-arr">›</div>
+      </div>
+      <div class="sm-bar-wrap"><div class="sm-bar" style="width:${pct}%;background:linear-gradient(90deg,${day.color}99,${day.color})"></div></div>
+      <div class="sm-detail-body${focusId===day.id?' open':''}">
+        ${day.details.map(r=>`<div class="sm-detail-row"><span class="sm-detail-label">${r.label}</span><span class="sm-detail-steps">+${r.steps.toLocaleString()}</span></div>`).join('')}
+      </div>`;
+    body.appendChild(card);
+    if(focusId===day.id){
+      const arr = card.querySelector('.sm-arr');
+      if(arr) arr.style.transform='rotate(90deg)';
+    }
+  });
+}
+
+function toggleSmDetail(head){
+  const body = head.parentElement.querySelector('.sm-detail-body');
+  const arr = head.querySelector('.sm-arr');
+  const open = body.classList.toggle('open');
+  if(arr) arr.style.transform = open ? 'rotate(90deg)' : '';
+}
+
+function toggleSteps(focusId){
+  const m = document.getElementById('steps-modal');
+  if(m.style.display==='none'||!m.style.display){
+    m.style.display='block';
+    document.body.style.overflow='hidden';
+    renderSteps(focusId||null);
+    if(focusId){
+      setTimeout(()=>{
+        const cards=[...document.querySelectorAll('.sm-day-card')];
+        const target=cards.find(c=>c.querySelector('.sm-day-name')&&stepsData.find(d=>d.id===focusId&&c.querySelector('.sm-day-name').textContent===d.date));
+        if(target) target.scrollIntoView({behavior:'smooth',block:'center'});
+      },100);
+    }
+  } else {
+    m.style.display='none';
+    document.body.style.overflow='';
+  }
+}
+function toggleCard(el){
+  const body=el.querySelector('.card-body');
+  if(!body)return;
+  const open=body.classList.toggle('open');
+  const arr=el.querySelector('.card-arr');
+  if(arr)arr.style.transform=open?'rotate(90deg)':'';
+}
+function toggleInfo(btn){
+  const panel=btn.nextElementSibling;
+  const arr=btn.querySelector('.arr');
+  const open=panel.classList.toggle('open');
+  arr.style.transform=open?'rotate(180deg)':'';
+  btn.style.borderRadius=open?'10px 10px 0 0':'10px';
+}
+function toggleAlt(btn){
+  const panel=btn.nextElementSibling;
+  panel.classList.toggle('open');
+}
+function toggleSummary(btn){
+  const body=btn.nextElementSibling;
+  body.classList.toggle('open');
+  btn.textContent=body.classList.contains('open')?'今日まとめ ▴':'今日まとめ ▾';
+}
+function showDay(id,btn){
+  document.querySelectorAll('.day-section').forEach(s=>s.classList.remove('active'));
+  document.querySelectorAll('.day-tab').forEach(t=>t.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+  btn.classList.add('active');
+  window.scrollTo(0,0);
+}
+function toggleBudget(){
+  const m=document.getElementById('budget-modal');
+  if(m.style.display==='none'||!m.style.display){m.style.display='block';document.body.style.overflow='hidden';renderBudget();}
+  else{m.style.display='none';document.body.style.overflow='';}
+}
+/* ── 預算資料
+   欄位說明：
+   - id:      分類識別碼
+   - icon:    emoji
+   - title:   分類名稱
+   - color:   分類小計的顏色（hex）
+   - items:   [{label, jpy, twd, checked}]
+               jpy/twd 填一個即可，另一個填 null 自動換算
+               checked: 是否列入計算
+   ─────────────────────────────────────────────── */
+const budgetData=[
+  {id:'flight',icon:'✈',title:'機票',color:'#1565c0',items:[
+    {label:'機票 兩人合計（去程虎航＋回程捷星・太太含20kg行李）',jpy:null,twd:14000,checked:true}]},
+  {id:'hotel',icon:'🏨',title:'住宿',color:'#6a1b9a',items:[
+    {label:'東京 池袋永生住宿 2泊（9/30・10/1）兩人',jpy:null,twd:4258,checked:true},
+    {label:'鎌倉 Plat Hostel 2泊（10/2・10/3）兩人',jpy:null,twd:4680,checked:true},
+    {label:"箱根 EN RESORT Re'Cove Hakone 1泊 含早晚餐（10/4・兩人）",jpy:null,twd:5200,checked:true},
+    {label:'橫濱 相鐵Fresa Inn 1泊（10/5・兩人）',jpy:null,twd:1400,checked:true}]},
+  {id:'transport',icon:'🚃',title:'交通費',color:'#1b5e20',items:[
+    {label:'都營淺草線 羽田→中延（兩人）',jpy:660,twd:null,checked:true},
+    {label:'品川→鎌倉 JR横須賀線（兩人）',jpy:1980,twd:null,checked:true},
+    {label:'鎌倉→小田原 JR（兩人）',jpy:1500,twd:null,checked:true},
+    {label:'箱根2日フリーパス（兩人）',jpy:8000,twd:null,checked:true},
+    {label:'元箱根→小田原 バス（箱根フリーパス利用・追加費用なし）',jpy:0,twd:null,checked:false},
+    {label:'小田原→橫濱 JR東海道線（兩人）',jpy:1480,twd:null,checked:true},
+    {label:'橫濱→上野 JR京浜東北線（兩人）',jpy:1200,twd:null,checked:true},
+    {label:'上野→成田 京成Skyliner（兩人）',jpy:5140,twd:null,checked:true},
+    {label:'川越 東武東上線往返（兩人）',jpy:962,twd:null,checked:true},
+    {label:'東京市內 Suica（全程・兩人）',jpy:10000,twd:null,checked:true},
+    {label:'上野駅 Locker（10/6）',jpy:1000,twd:null,checked:true}]},
+  {id:'ticket',icon:'🎟',title:'門票・入場費',color:'#b71c1c',items:[
+    {label:'teamLab Planets 豐洲（兩人）',jpy:7000,twd:null,checked:false},
+    {label:'圓覺寺 入場料（兩人）',jpy:1000,twd:null,checked:true},
+    {label:'建長寺 入場料（兩人）',jpy:1000,twd:null,checked:true},
+    {label:'鎌倉大佛 高德院 入場料（兩人）',jpy:600,twd:null,checked:true},
+    {label:'報國寺 入場料（兩人）',jpy:800,twd:null,checked:true},
+    {label:'報國寺 竹林内抹茶（兩人）',jpy:1200,twd:null,checked:true},
+    {label:'彫刻の森美術館（兩人）',jpy:4000,twd:null,checked:true},
+    {label:'川越 著物レンタル 美々庵（太太）',jpy:3300,twd:null,checked:false},
+    {label:'黒たまご 大涌谷（1袋）',jpy:600,twd:null,checked:true}]},
+  {id:'goshuin',icon:'⛩',title:'御朱印',color:'#2e7d32',items:[
+    {label:'御朱印帳 購入（1冊）',jpy:1500,twd:null,checked:true},
+    {label:'蛇窪神社 9月限定切り絵御朱印',jpy:1500,twd:null,checked:true},
+    {label:'川越氷川神社',jpy:500,twd:null,checked:true},
+    {label:'喜多院',jpy:500,twd:null,checked:false},
+    {label:'明治神宮',jpy:500,twd:null,checked:true},
+    {label:'豪德寺',jpy:500,twd:null,checked:true},
+    {label:'御靈神社',jpy:500,twd:null,checked:true},
+    {label:'鶴岡八幡宮',jpy:500,twd:null,checked:true},
+    {label:'圓覺寺',jpy:500,twd:null,checked:true},
+    {label:'建長寺',jpy:500,twd:null,checked:true},
+    {label:'佐助稻荷神社',jpy:500,twd:null,checked:false},
+    {label:'錢洗弁財天',jpy:500,twd:null,checked:true},
+    {label:'報國寺',jpy:500,twd:null,checked:true},
+    {label:'箱根神社',jpy:500,twd:null,checked:true},
+    {label:'九頭龍神社新宮',jpy:500,twd:null,checked:true},
+    {label:'伊勢山皇大神宮',jpy:500,twd:null,checked:true},
+    {label:'湯島天滿宮',jpy:500,twd:null,checked:true},
+    {label:'水天宮',jpy:500,twd:null,checked:true}]},
+  {id:'food',icon:'🍽',title:'餐費',color:'#e65100',items:[
+    {label:'早餐 平均¥800/人（7天・兩人）',jpy:11200,twd:null,checked:true},
+    {label:'午餐 平均¥1500/人（7天・兩人）',jpy:21000,twd:null,checked:true},
+    {label:'晚餐 平均¥2500/人（7天・兩人）',jpy:35000,twd:null,checked:true},
+    {label:'咖啡・甜點・食べ歩き',jpy:8000,twd:null,checked:true}]},
+  {id:'shopping',icon:'🛍',title:'購物・伴手禮',color:'#4a148c',items:[
+    {label:'Torch Torch FS社周邊（估算）',jpy:10000,twd:null,checked:true},
+    {label:'秋葉原 遊戲周邊',jpy:5000,twd:null,checked:true},
+    {label:'伴手禮・和菓子・食品',jpy:10000,twd:null,checked:true},
+    {label:'藥妝・雜貨',jpy:5000,twd:null,checked:true},
+    {label:'衣服・其他（自填）',jpy:0,twd:null,checked:false}]},
+  {id:'misc',icon:'📦',title:'其他費用',color:'#37474f',items:[
+    {label:'Locker 寄存（估算・全程）',jpy:3000,twd:null,checked:true},
+    {label:'旅遊保險（兩人）',jpy:null,twd:2000,checked:true},
+    {label:'備用金・緊急費用',jpy:5000,twd:null,checked:true}]}
+];
+function getRate(){ return parseFloat(document.getElementById('exchange-rate').value)||0.22; }
+function toTWD(it){ if(it.twd!=null) return it.twd; if(it.jpy!=null) return it.jpy*getRate(); return 0; }
+function toJPY(it){ if(it.jpy!=null) return it.jpy; if(it.twd!=null) return it.twd/getRate(); return 0; }
+
+function catTotals(cat){
+  const twd = cat.items.reduce((s,it) => it.checked ? s+toTWD(it) : s, 0);
+  const jpy = cat.items.reduce((s,it) => it.checked ? s+toJPY(it) : s, 0);
+  return { twd: Math.round(twd), jpy: Math.round(jpy) };
+}
+
+function itemHtml(it, ci, ii){
+  const jpyV = it.jpy!=null ? it.jpy : Math.round(toJPY(it));
+  const twdV = it.twd!=null ? it.twd : Math.round(toTWD(it));
+  return `
+    <div class="brow ${it.checked?'':'brow-dim'}">
+      <input type="checkbox" class="bchk" ${it.checked?'checked':''}
+        onchange="budgetData[${ci}].items[${ii}].checked=this.checked;
+                  this.closest('.brow').classList.toggle('brow-dim',!this.checked);
+                  recalcAll()">
+      <div class="brow-label">
+        <div class="brow-name">${it.label}</div>
+        <div class="brow-inputs">
+          <span class="bcur">¥</span>
+          <input type="number" class="bnum" value="${jpyV}"
+            oninput="budgetData[${ci}].items[${ii}].jpy=parseFloat(this.value)||0;
+                     budgetData[${ci}].items[${ii}].twd=null; recalcAll()">
+          <span class="bcur dim">≈</span>
+          <span class="bcur">NT$</span>
+          <input type="number" class="bnum" value="${twdV}"
+            oninput="budgetData[${ci}].items[${ii}].twd=parseFloat(this.value)||0;
+                     budgetData[${ci}].items[${ii}].jpy=null; recalcAll()">
+        </div>
+      </div>
+      <button class="bdel" onclick="budgetData[${ci}].items.splice(${ii},1);renderBudget()">🗑</button>
+    </div>`;
+}
+
+function catHtml(cat, ci){
+  const { twd, jpy } = catTotals(cat);
+  const rows = cat.items.map((it,ii) => itemHtml(it,ci,ii)).join('');
+  return `
+    <div class="bcat">
+      <div class="bcat-hd" onclick="toggleBcat(this)">
+        <span class="bcat-icon">${cat.icon}</span>
+        <div class="bcat-info">
+          <div class="bcat-name">${cat.title}</div>
+          <div class="cat-sub-${ci} bcat-sub">¥${jpy.toLocaleString()} ≈ NT$${twd.toLocaleString()}</div>
+        </div>
+        <div class="cat-total-${ci} bcat-total" style="color:${cat.color}">NT$${twd.toLocaleString()}</div>
+        <div class="barr">▼</div>
+      </div>
+      <div class="bcat-body">
+        ${rows}
+        <div class="badd-wrap">
+          <button class="badd" onclick="budgetData[${ci}].items.push({label:'新項目',jpy:0,twd:null,checked:true});renderBudget()">＋ 新增項目</button>
+        </div>
+      </div>
+    </div>`;
+}
+
+function renderBudget(){
+  document.getElementById('budget-body').innerHTML = budgetData.map(catHtml).join('');
+  recalcAll();
+}
+
+function toggleBcat(hd){
+  const body = hd.nextElementSibling;
+  const arr  = hd.querySelector('.barr');
+  const open = body.classList.toggle('bcat-open');
+  arr.style.transform    = open ? 'rotate(180deg)' : '';
+  hd.style.borderRadius  = open ? '12px 12px 0 0' : '12px';
+}
+
+function recalcAll(){
+  const rate = getRate();
+  let tTWD=0, tJPY=0;
+  budgetData.forEach((cat,ci) => {
+    const { twd, jpy } = catTotals(cat);
+    const subEl = document.querySelector(`.cat-sub-${ci}`);
+    const totEl = document.querySelector(`.cat-total-${ci}`);
+    if(subEl) subEl.textContent = `¥${jpy.toLocaleString()} ≈ NT$${twd.toLocaleString()}`;
+    if(totEl) totEl.textContent = `NT$${twd.toLocaleString()}`;
+    cat.items.forEach(it => {
+      if(!it.checked) return;
+      if(it.jpy!=null)     { tJPY+=it.jpy; tTWD+=it.jpy*rate; }
+      else if(it.twd!=null){ tTWD+=it.twd; tJPY+=it.twd/rate; }
+    });
+  });
+  document.getElementById('grand-total-jpy').textContent = '¥ '+Math.round(tJPY).toLocaleString();
+  document.getElementById('grand-total-twd').textContent = 'NT$ '+Math.round(tTWD).toLocaleString();
+  document.getElementById('per-person-twd').textContent  = '每人 NT$ '+Math.round(tTWD/2).toLocaleString();
+}
+</script>
+</body>
+</html>
